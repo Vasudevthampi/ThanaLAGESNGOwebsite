@@ -1,5 +1,6 @@
 {
   "rewrites": [
+    { "source": "/partnership", "destination": "/" },
     { "source": "/services", "destination": "/" },
     { "source": "/projects", "destination": "/" },
     { "source": "/gallery", "destination": "/" },
