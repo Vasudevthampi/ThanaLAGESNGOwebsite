@@ -32,7 +32,16 @@ export default function App() {
 
   useEffect(() => {
     const scrollToCurrentRoute = () => {
-      const sectionId = sectionIdByPath[window.location.pathname];
+      const pathname = window.location.pathname.replace(/\/+$/, '') || '/';
+      const isContactLanding = pathname === '/contact';
+      const sectionId = isContactLanding
+        ? 'home'
+        : sectionIdByPath[pathname];
+
+      if (isContactLanding) {
+        window.history.replaceState(null, '', `/${window.location.search}`);
+      }
+
       if (sectionId) {
         const scroll = () => {
           document
