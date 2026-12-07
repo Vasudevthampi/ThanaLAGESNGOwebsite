@@ -3103,6 +3103,10 @@ section[aria-labelledby="clients-heading"] > div:first-child > p {
 }
 
 @media (max-width: 700px) {
+  .hero-stage-video {
+    object-position: center center;
+  }
+
   .hero-stage-topline {
     top: 5.75rem;
   }

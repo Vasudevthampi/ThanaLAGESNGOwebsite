@@ -79,8 +79,10 @@ and project photos:
 ### Option B: Permanent File Replacement in VS Code
 Place your media files directly in the `/public` folder:
 - **Company Logo**: `/public/images/logo.png` (or `/public/images/logo.svg`)
-- **Hero Video**: `/public/videos/tropical-garden-broll-720p.mp4`
+- **Desktop Hero Video**: `/public/videos/tropical-garden-broll-720p.mp4`
+- **Mobile Hero Video**: `/public/videos/tropical-garden-mobile-360p.mp4`
 - **Video Poster**: `/public/videos/tropical-garden-broll-poster.jpeg`
+- **Mobile Video Poster**: `/public/videos/tropical-garden-mobile-poster.jpeg`
 - **Project Showcase Photos**: `/public/images/projects/villa1.jpg`, etc.
 
 Any file placed inside `/public` is automatically served at the root URL (e.g. `/images/logo.png`) without requiring any build step or code modifications.
@@ -89,11 +91,15 @@ The partnership page is available at `/partnership`. It uses the official AGES
 logo from [agesindia.org](https://www.agesindia.org/) and summarizes the
 collaboration scope and roles described in the consortium agreement.
 
-The hero plays one looping 720p background video by Tony Flanagan via
-[Pexels](https://www.pexels.com/video/b-roll-10-20737732/) and is used under the
-[Pexels License](https://www.pexels.com/license/). It is muted, plays inline,
-and uses a still frame from that same clip only as its loading poster or when
-reduced motion is enabled. No project-photo carousel appears in the hero.
+The desktop hero plays Tony Flanagan's looping 720p clip from
+[Pexels](https://www.pexels.com/video/b-roll-10-20737732/). At viewport widths
+up to 700px, it switches to Alex Ohan's portrait
+[greenhouse garden clip](https://www.pexels.com/video/lush-indoor-garden-walkway-in-greenhouse-34729827/)
+at 360x640. Both videos are used under the
+[Pexels License](https://www.pexels.com/license/), are muted, and play inline.
+Each uses a still from its own clip as its loading poster or when reduced motion
+is enabled; an uploaded custom poster overrides both. No project-photo
+carousel appears in the hero.
 
 ---
 

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { ArrowRight, MapPin, Sparkles } from 'lucide-react';
 import { DEFAULT_HERO_VIDEO_POSTER } from '../utils/brandMedia';
 
@@ -9,7 +9,9 @@ interface MinimalHeroProps {
   customPosterImage?: string;
 }
 
-const HERO_VIDEO = '/videos/tropical-garden-broll-720p.mp4';
+const DESKTOP_HERO_VIDEO = '/videos/tropical-garden-broll-720p.mp4';
+const MOBILE_HERO_VIDEO = '/videos/tropical-garden-mobile-360p.mp4';
+const MOBILE_HERO_VIDEO_POSTER = '/videos/tropical-garden-mobile-poster.jpeg';
 
 export const MinimalHero: React.FC<MinimalHeroProps> = ({
   onExploreProjects,
@@ -17,6 +19,22 @@ export const MinimalHero: React.FC<MinimalHeroProps> = ({
   onContact,
   customPosterImage,
 }) => {
+  const [isMobileViewport, setIsMobileViewport] = useState(
+    () =>
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(max-width: 700px)').matches === true
+  );
+  useEffect(() => {
+    const mobileViewport = window.matchMedia('(max-width: 700px)');
+    const updateViewport = (event: MediaQueryListEvent) => {
+      setIsMobileViewport(event.matches);
+    };
+
+    setIsMobileViewport(mobileViewport.matches);
+    mobileViewport.addEventListener('change', updateViewport);
+    return () => mobileViewport.removeEventListener('change', updateViewport);
+  }, []);
+
   const prefersReducedMotion =
     typeof window !== 'undefined' &&
     window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true;
@@ -28,6 +46,7 @@ export const MinimalHero: React.FC<MinimalHeroProps> = ({
       className="hero-stage group relative overflow-hidden"
     >
       <video
+        key={isMobileViewport ? 'mobile-hero-video' : 'desktop-hero-video'}
         className="hero-stage-video"
         aria-hidden="true"
         autoPlay={!prefersReducedMotion}
@@ -35,9 +54,17 @@ export const MinimalHero: React.FC<MinimalHeroProps> = ({
         loop
         playsInline
         preload={prefersReducedMotion ? 'none' : 'metadata'}
-        poster={customPosterImage || DEFAULT_HERO_VIDEO_POSTER}
+        poster={
+          customPosterImage ||
+          (isMobileViewport
+            ? MOBILE_HERO_VIDEO_POSTER
+            : DEFAULT_HERO_VIDEO_POSTER)
+        }
       >
-        <source src={HERO_VIDEO} type="video/mp4" />
+        <source
+          src={isMobileViewport ? MOBILE_HERO_VIDEO : DESKTOP_HERO_VIDEO}
+          type="video/mp4"
+        />
       </video>
       <div className="hero-stage-shade absolute inset-0" />
 

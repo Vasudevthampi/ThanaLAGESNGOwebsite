@@ -351,7 +351,7 @@ export const AssetManagerModal: React.FC<AssetManagerModalProps> = ({
                 Upload a custom video poster
               </span>
               <span className="text-xs text-stone-500 mt-1">
-                Shown only while the video loads or when reduced motion is enabled.
+                Shared by desktop and mobile; shown while video loads or when reduced motion is enabled.
               </span>
               <input
                 type="file"
