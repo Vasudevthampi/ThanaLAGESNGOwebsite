@@ -45,7 +45,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 6rem;
-  scrollbar-color: #5f7d55 #f7f3e8;
+  scrollbar-color: #5f7d55 transparent;
   scrollbar-width: thin;
 }
 
@@ -55,13 +55,14 @@ html {
 }
 
 ::-webkit-scrollbar-track {
-  background-color: #f7f3e8;
+  background-color: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  border: 2px solid #f7f3e8;
+  border: 2px solid transparent;
   border-radius: 999px;
   background-color: #5f7d55;
+  background-clip: content-box;
 }
 
 ::-webkit-scrollbar-thumb:hover {
