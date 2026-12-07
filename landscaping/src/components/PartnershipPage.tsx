@@ -98,7 +98,7 @@ export const PartnershipPage: React.FC = () => {
             capabilities; Thanal brings technical expertise and implementation
             capabilities.
           </p>
-          <a className="partnership-contact-link" href="/contact">
+          <a className="partnership-contact-link" href="/estimate">
             Talk to Thanal
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </a>
