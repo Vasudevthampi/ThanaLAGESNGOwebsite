@@ -1,83 +1,25 @@
-import React, { useState } from 'react';
-import { ArrowRight, ChevronLeft, ChevronRight, Sparkles, MapPin } from 'lucide-react';
-import { LandscapePhoto } from '../data/photos';
+import React from 'react';
+import { ArrowRight, MapPin, Sparkles } from 'lucide-react';
+import { DEFAULT_HERO_VIDEO_POSTER } from '../utils/brandMedia';
 
 interface MinimalHeroProps {
   onExploreProjects: () => void;
   onOpenStudio: () => void;
   onContact: () => void;
-  customHeroImage?: string;
-  onSelectPhoto: (photo: LandscapePhoto) => void;
+  customPosterImage?: string;
 }
+
+const HERO_VIDEO = '/videos/tropical-garden-broll-720p.mp4';
 
 export const MinimalHero: React.FC<MinimalHeroProps> = ({
   onExploreProjects,
   onOpenStudio,
   onContact,
-  customHeroImage,
-  onSelectPhoto,
+  customPosterImage,
 }) => {
-  const heroPhotos: LandscapePhoto[] = [
-    {
-      id: 'hero-tropical-lawn',
-      title: 'A Tropical Garden Lawn',
-      category: 'lawn',
-      categoryLabel: 'Tropical Garden Landscapes',
-      src: '/images/hero-tropical-lawn-16x9.jpg',
-      description: 'A spacious green lawn framed by palms, clipped hedges, and mature tropical trees.',
-      aspect: 'landscape',
-    },
-    {
-      id: 'hero-stone-courtyard',
-      title: 'A Stone Courtyard Garden',
-      category: 'paths',
-      categoryLabel: 'Stone Courtyards',
-      src: '/images/hero-stone-courtyard-16x9.jpg',
-      description: 'A geometric stone courtyard surrounds a green island beneath Kerala palms.',
-      aspect: 'landscape',
-    },
-    {
-      id: 'hero-villa-garden',
-      title: 'A Villa Garden Entrance',
-      category: 'paths',
-      categoryLabel: 'Villa Garden Design',
-      src: '/images/hero-villa-garden-16x9.jpg',
-      description: 'A spacious villa entrance with patterned paving and tropical planting.',
-      aspect: 'landscape',
-    },
-    {
-      id: 'hero-public-landscape',
-      title: 'A Public Garden Landscape',
-      category: 'nooks',
-      categoryLabel: 'Public Landscapes',
-      src: '/images/hero-public-landscape-16x9.jpg',
-      description: 'Aerial view of a landscaped public space with curved pathways and lawn.',
-      aspect: 'landscape',
-    },
-    {
-      id: 'hero-sanctuary-garden',
-      title: 'A Sanctuary Garden',
-      category: 'nooks',
-      categoryLabel: 'Sanctuary Gardens',
-      src: '/images/hero-sanctuary-garden-16x9.jpg',
-      description: 'Lush greenery and mature trees complement the architecture of a peaceful sanctuary.',
-      aspect: 'landscape',
-    },
-  ];
-  const [currentIndex, setCurrentIndex] = useState(0);
-
-  const activePhoto = heroPhotos[currentIndex];
-  const featuredPhoto = customHeroImage
-    ? { ...activePhoto, src: customHeroImage }
-    : activePhoto;
-
-  const handlePrev = () => {
-    setCurrentIndex((prev) => (prev === 0 ? heroPhotos.length - 1 : prev - 1));
-  };
-
-  const handleNext = () => {
-    setCurrentIndex((prev) => (prev + 1) % heroPhotos.length);
-  };
+  const prefersReducedMotion =
+    typeof window !== 'undefined' &&
+    window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true;
 
   return (
     <section
@@ -85,21 +27,18 @@ export const MinimalHero: React.FC<MinimalHeroProps> = ({
       aria-labelledby="hero-heading"
       className="hero-stage group relative overflow-hidden"
     >
-      <button
-        type="button"
-        aria-label={`View featured project: ${activePhoto.title}`}
-        className="hero-stage-image-button"
-        onClick={() => onSelectPhoto(featuredPhoto)}
+      <video
+        className="hero-stage-video"
+        aria-hidden="true"
+        autoPlay={!prefersReducedMotion}
+        muted
+        loop
+        playsInline
+        preload={prefersReducedMotion ? 'none' : 'metadata'}
+        poster={customPosterImage || DEFAULT_HERO_VIDEO_POSTER}
       >
-        <img
-          src={customHeroImage || activePhoto.src}
-          alt=""
-          className="hero-stage-image"
-          loading="eager"
-          decoding="async"
-          fetchPriority="high"
-        />
-      </button>
+        <source src={HERO_VIDEO} type="video/mp4" />
+      </video>
       <div className="hero-stage-shade absolute inset-0" />
 
       <div className="hero-stage-topline">
@@ -149,38 +88,7 @@ export const MinimalHero: React.FC<MinimalHeroProps> = ({
               </button>
             </div>
           </div>
-
-          <div className="hero-stage-project">
-            <span>{activePhoto.categoryLabel}</span>
-            <button onClick={() => onSelectPhoto(activePhoto)}>
-              {activePhoto.title}
-              <ArrowRight className="h-4 w-4" />
-            </button>
-          </div>
         </div>
-      </div>
-
-      <div className="hero-stage-controls" aria-label="Featured project carousel">
-        <span className="hero-stage-index">
-          {String(currentIndex + 1).padStart(2, '0')}
-          <span />
-          {String(heroPhotos.length).padStart(2, '0')}
-        </span>
-        {heroPhotos.map((photo, idx) => (
-          <button
-            key={photo.id}
-            onClick={() => setCurrentIndex(idx)}
-            aria-label={`Show project ${idx + 1}: ${photo.title}`}
-            aria-current={currentIndex === idx}
-            className={`hero-stage-progress ${currentIndex === idx ? 'is-active' : ''}`}
-          />
-        ))}
-        <button onClick={handlePrev} aria-label="Previous featured project" className="hero-stage-arrow">
-          <ChevronLeft className="h-4 w-4" />
-        </button>
-        <button onClick={handleNext} aria-label="Next featured project" className="hero-stage-arrow">
-          <ChevronRight className="h-4 w-4" />
-        </button>
       </div>
     </section>
   );

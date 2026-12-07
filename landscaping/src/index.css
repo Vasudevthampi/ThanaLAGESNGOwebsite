@@ -153,7 +153,8 @@ a:focus-visible {
 }
 
 .site-header .site-header-phone-icon,
-.site-header .site-header-whatsapp-action {
+.site-header .site-header-whatsapp-action,
+.site-header .site-header-partnership-action {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -174,10 +175,31 @@ a:focus-visible {
 }
 
 .site-header .site-header-phone-icon:hover,
-.site-header .site-header-whatsapp-action:hover {
+.site-header .site-header-whatsapp-action:hover,
+.site-header .site-header-partnership-action:hover {
   border-color: rgba(247, 243, 232, 0.5);
   background: rgba(247, 243, 232, 0.08);
   color: #fffefa;
+}
+
+.site-header .site-header-partnership-action {
+  gap: 0.35rem;
+  border-color: rgba(232, 185, 159, 0.55);
+  color: #f7f3e8;
+}
+
+.site-header .site-header-partnership-mobile {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  color: #f7f3e8;
+  font-size: 0.65rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.site-header .site-header-partnership-mobile:hover {
+  color: #e8b99f;
 }
 
 .site-header .site-header-project-cta {
@@ -205,6 +227,20 @@ a:focus-visible {
   color: #f7f3e8;
 }
 
+@media (max-width: 380px) {
+  .site-header .site-header-inner {
+    gap: 0.5rem;
+  }
+
+  .site-header .site-header-inner > a:first-child img {
+    height: 2.375rem;
+  }
+
+  .site-header .site-header-mobile-actions {
+    gap: 0.25rem;
+  }
+}
+
 .site-header #mobile-navigation {
   background: #294a34;
   border-top: 1px solid rgba(230, 236, 223, 0.18);
@@ -225,7 +261,7 @@ a:focus-visible {
   justify-content: space-between;
 }
 
-/* Immersive, photo-first hero */
+/* Immersive, video-first hero */
 .hero-stage {
   min-height: min(820px, calc(100svh - 5.25rem));
   background: #1f3a2c;
@@ -552,7 +588,7 @@ a:focus-visible {
 #showcase .project-gallery-heading p {
   margin-top: 0.75rem;
   font-size: 0.9rem;
-  line-height: 1.7;
+  line-height: 1.5;
 }
 
 .photo-gallery-section {
@@ -3001,4 +3037,81 @@ section[aria-labelledby="clients-heading"] > div:first-child > p {
   .footer-office {
     grid-column: auto;
   }
+}
+
+/* Botanical hero with navigation layered over the photography */
+.site-header {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 40;
+  width: 100%;
+  transition:
+    background-color 220ms ease,
+    box-shadow 220ms ease,
+    border-color 220ms ease;
+}
+
+.site-header-over-hero {
+  border-bottom: 0;
+  background: linear-gradient(180deg, rgba(17, 35, 23, 0.58), rgba(17, 35, 23, 0));
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.site-header-scrolled {
+  background: rgba(31, 58, 44, 0.97);
+}
+
+.site-header .site-header-inner a[href^="tel:"],
+.site-header .site-header-inner a[href^="https://wa.me"],
+.site-header .site-header-inner .site-header-partnership-action,
+.site-header .site-header-inner .site-header-partnership-mobile,
+.site-header .site-header-inner button[aria-label="Toggle navigation menu"] {
+  color: #f7f3e8;
+}
+
+.site-header .site-header-inner a[href^="tel:"]:hover,
+.site-header .site-header-inner a[href^="https://wa.me"]:hover {
+  color: #e8b99f;
+}
+
+.hero-stage {
+  min-height: max(44rem, 100svh);
+}
+
+.hero-stage-video {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 54%;
+  pointer-events: none;
+}
+
+.hero-stage-topline {
+  top: 7rem;
+}
+
+.hero-stage-content {
+  padding-top: clamp(10rem, 18vh, 13rem);
+}
+
+@media (max-width: 700px) {
+  .hero-stage-topline {
+    top: 5.75rem;
+  }
+
+  .hero-stage-content {
+    padding-top: 9.5rem;
+  }
+}
+
+.site-app :is(p, li, dd, blockquote, figcaption, address) {
+  line-height: 1.5;
 }

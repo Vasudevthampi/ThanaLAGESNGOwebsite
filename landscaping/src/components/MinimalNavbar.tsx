@@ -1,8 +1,14 @@
 
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { BrandLogo } from './BrandLogo';
 import { sectionLinks, sectionPathById } from '../data/sectionRoutes';
-import { ArrowUpRight, ChevronDown, MessageCircle, Phone } from 'lucide-react';
+import {
+  ArrowUpRight,
+  ChevronDown,
+  Handshake,
+  MessageCircle,
+  Phone,
+} from 'lucide-react';
 
 interface MinimalNavbarProps {
   customLogoUrl?: string | null;
@@ -14,10 +20,18 @@ export const MinimalNavbar: React.FC<MinimalNavbarProps> = ({
   onNavigateToSection,
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isAtTopOfPage, setIsAtTopOfPage] = useState(true);
   const exploreMenuRef = useRef<HTMLDetailsElement>(null);
   const primaryIds = new Set(['services', 'showcase', 'about']);
   const primaryLinks = sectionLinks.filter((link) => primaryIds.has(link.id));
   const exploreLinks = sectionLinks.filter((link) => !primaryIds.has(link.id));
+
+  useEffect(() => {
+    const updateHeaderState = () => setIsAtTopOfPage(window.scrollY <= 32);
+    updateHeaderState();
+    window.addEventListener('scroll', updateHeaderState, { passive: true });
+    return () => window.removeEventListener('scroll', updateHeaderState);
+  }, []);
 
   const handleNavClick = (id: string) => {
     window.history.pushState(null, '', sectionPathById[id] ?? '/');
@@ -27,7 +41,11 @@ export const MinimalNavbar: React.FC<MinimalNavbarProps> = ({
   };
 
   return (
-    <header className="site-header sticky top-0 z-40">
+    <header
+      className={`site-header ${
+        isAtTopOfPage ? 'site-header-over-hero' : 'site-header-scrolled'
+      }`}
+    >
       <div className="site-header-inner max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
 
         {/* Brand Logo */}
@@ -93,6 +111,18 @@ export const MinimalNavbar: React.FC<MinimalNavbarProps> = ({
         {/* Desktop Actions */}
         <div className="hidden xl:flex items-center gap-2">
           <a
+            href="/partnership"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="site-header-partnership-action"
+            aria-label="View the AGES and Thanal partnership in a new tab"
+          >
+            <Handshake className="h-4 w-4" aria-hidden="true" />
+            <span>Partnership</span>
+            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </a>
+
+          <a
             href="tel:+919446394165"
             className="site-header-phone-icon"
             aria-label="Call Thanal Landscapes at +91 9446394165"
@@ -122,7 +152,18 @@ export const MinimalNavbar: React.FC<MinimalNavbarProps> = ({
         </div>
 
         {/* Mobile Menu */}
-        <div className="flex items-center gap-2 xl:hidden">
+        <div className="site-header-mobile-actions flex items-center gap-2 xl:hidden">
+          <a
+            href="/partnership"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="site-header-partnership-mobile"
+            aria-label="View the AGES and Thanal partnership in a new tab"
+          >
+            <Handshake className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Partnership</span>
+          </a>
+
           <a
             href="tel:+919446394165"
             className="text-xs font-semibold text-stone-700"

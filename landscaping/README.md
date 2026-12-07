@@ -7,10 +7,12 @@ services, projects, testimonials, contact details, and interactive features.
 The homepage brings together the company introduction, six service disciplines,
 Thanal's ecological philosophy, project showcases and galleries, client
 partnerships, before-and-after comparison, testimonials, and consultation
-booking. The experience also includes the featured-project carousel, project
-blueprint gallery, multi-step Garden Planner, Garden Assistant, WhatsApp
-consultation form, and browser-persistent logo/hero/project photo uploads. The
+booking. The experience also includes the project showcase and blueprint gallery,
+multi-step Garden Planner, Garden Assistant, WhatsApp consultation form, and
+browser-persistent logo/video-poster/project photo uploads. The
 palette pairs forest green and sage with warm ivory and terracotta.
+The header's **Partnership** link opens a dedicated AGES and Thanal collaboration
+page in a new tab.
 
 ---
 
@@ -63,23 +65,35 @@ form. Thanal confirms project scope and pricing after reviewing the site.
 
 ---
 
-## 📸 Adding Your Company Photos & Logo
+## 📸 Managing Brand Media
 
-You have **two easy ways** to add the company's photos and official logo:
+You have **two easy ways** to add or replace the company's logo, video poster,
+and project photos:
 
 ### Option A: In the Live Website (Zero Code)
 1. Open the website.
 2. Click **"Manage photos & logo"** in the footer.
-3. Upload your official Thanal logo (PNG/SVG/WebP) and project photography.
+3. Use the tabs to upload your logo, a video poster image, or project photos.
 4. The site updates instantly and persists in your browser!
 
 ### Option B: Permanent File Replacement in VS Code
 Place your media files directly in the `/public` folder:
 - **Company Logo**: `/public/images/logo.png` (or `/public/images/logo.svg`)
-- **Main Hero Banner**: `/public/images/hero.jpg` (16:9 ratio recommended)
+- **Hero Video**: `/public/videos/tropical-garden-broll-720p.mp4`
+- **Video Poster**: `/public/videos/tropical-garden-broll-poster.jpeg`
 - **Project Showcase Photos**: `/public/images/projects/villa1.jpg`, etc.
 
 Any file placed inside `/public` is automatically served at the root URL (e.g. `/images/logo.png`) without requiring any build step or code modifications.
+
+The partnership page is available at `/partnership`. It uses the official AGES
+logo from [agesindia.org](https://www.agesindia.org/) and summarizes the
+collaboration scope and roles described in the consortium agreement.
+
+The hero plays one looping 720p background video by Tony Flanagan via
+[Pexels](https://www.pexels.com/video/b-roll-10-20737732/) and is used under the
+[Pexels License](https://www.pexels.com/license/). It is muted, plays inline,
+and uses a still frame from that same clip only as its loading poster or when
+reduced motion is enabled. No project-photo carousel appears in the hero.
 
 ---
 

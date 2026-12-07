@@ -1,6 +1,13 @@
 import React, { useState } from 'react';
 import { Upload, X, Trash2, CheckCircle, RefreshCw, Sparkles, ImagePlus } from 'lucide-react';
-import { BrandMediaState, saveBrandMedia, resetBrandMedia, ProjectItem } from '../utils/brandMedia';
+import {
+  BrandMediaState,
+  DEFAULT_HERO_IMAGE,
+  DEFAULT_HERO_VIDEO_POSTER,
+  saveBrandMedia,
+  resetBrandMedia,
+  ProjectItem,
+} from '../utils/brandMedia';
 
 interface AssetManagerModalProps {
   isOpen: boolean;
@@ -92,7 +99,7 @@ export const AssetManagerModal: React.FC<AssetManagerModalProps> = ({
     readImageFile(file, (imageData) => {
       persistMedia(
         { ...brandMedia, heroImage: imageData },
-        'Hero landscape photo updated successfully.',
+        'Hero video poster updated successfully.',
       );
     });
   };
@@ -191,7 +198,7 @@ export const AssetManagerModal: React.FC<AssetManagerModalProps> = ({
               Upload Company Photos &amp; Logo
             </h2>
             <p className="text-xs sm:text-sm text-stone-600 dark:text-stone-400 mt-1">
-              Upload your official Thanal logo and project photography. Changes update the live site immediately!
+              Upload your official Thanal logo, video poster, and project photography. Changes update the live site immediately!
             </p>
           </div>
           <button
@@ -242,7 +249,7 @@ export const AssetManagerModal: React.FC<AssetManagerModalProps> = ({
                 : 'text-stone-600 dark:text-stone-400 hover:text-stone-900'
             }`}
           >
-            Hero Banner Photo
+            Video Poster
           </button>
           <button
             onClick={() => setActiveTab('projects')}
@@ -318,17 +325,21 @@ export const AssetManagerModal: React.FC<AssetManagerModalProps> = ({
           </div>
         )}
 
-        {/* Tab 2: Hero Image Upload */}
+        {/* Tab 2: Video Poster Upload */}
         {activeTab === 'hero' && (
           <div className="mt-6 space-y-6">
             <div className="space-y-3">
               <span className="text-xs font-semibold text-stone-500 uppercase tracking-wider block">
-                Current Hero Photograph
+                Current Video Poster
               </span>
               <div className="relative rounded-xl overflow-hidden border border-stone-200 dark:border-stone-800 aspect-16/9 bg-stone-100">
                 <img
-                  src={brandMedia.heroImage}
-                  alt="Thanal Hero"
+                  src={
+                    brandMedia.heroImage === DEFAULT_HERO_IMAGE
+                      ? DEFAULT_HERO_VIDEO_POSTER
+                      : brandMedia.heroImage
+                  }
+                  alt="Thanal video poster"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -337,10 +348,10 @@ export const AssetManagerModal: React.FC<AssetManagerModalProps> = ({
             <label className="flex flex-col items-center justify-center p-6 border-2 border-dashed border-stone-300 dark:border-stone-700 hover:border-forest-700 dark:hover:border-forest-500 rounded-xl cursor-pointer bg-stone-50/50 dark:bg-stone-800/20 transition-colors group">
               <Upload className="w-8 h-8 text-stone-400 group-hover:text-forest-700 dark:group-hover:text-forest-400 transition-colors mb-2" />
               <span className="text-sm font-semibold text-forest-900 dark:text-stone-200">
-                Upload new Hero landscape photograph
+                Upload a custom video poster
               </span>
               <span className="text-xs text-stone-500 mt-1">
-                High-resolution landscape photo (16:9 ratio recommended)
+                Shown only while the video loads or when reduced motion is enabled.
               </span>
               <input
                 type="file"

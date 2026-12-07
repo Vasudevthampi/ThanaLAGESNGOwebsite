@@ -20,6 +20,7 @@ export interface ProjectItem {
 
 // Authentic project assets from user attachments in public/assets/aistudio/
 export const DEFAULT_HERO_IMAGE = '/assets/aistudio/index-8_b197b6cc.jpg';
+export const DEFAULT_HERO_VIDEO_POSTER = '/videos/tropical-garden-broll-poster.jpeg';
 export const DEFAULT_BEFORE_IMAGE = '/assets/aistudio/photo_1__3__1fbf574c.JPG';
 export const DEFAULT_AFTER_IMAGE = '/assets/aistudio/photo_2__2__400f61e6.JPG';
 export const DEFAULT_COURTYARD_IMAGE = '/assets/aistudio/index_11_f3a8271c.jpg';

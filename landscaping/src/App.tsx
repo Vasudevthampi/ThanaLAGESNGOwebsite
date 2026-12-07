@@ -15,6 +15,7 @@ import { LandscapeStudio } from './components/LandscapeStudio';
 import { MinimalContact } from './components/MinimalContact';
 import { MinimalFooter } from './components/MinimalFooter';
 import { AssetManagerModal } from './components/AssetManagerModal';
+import { PartnershipPage } from './components/PartnershipPage';
 import { LandscapePhoto } from './data/photos';
 import { sectionIdByPath } from './data/sectionRoutes';
 import { BrandMediaState, DEFAULT_HERO_IMAGE, getStoredBrandMedia } from './utils/brandMedia';
@@ -50,6 +51,10 @@ export default function App() {
   const scrollTo = (id: string) => {
     const el = document.getElementById(id);
     if (el) {
+      if (id === 'home') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
       el.scrollIntoView({ behavior: 'smooth' });
     }
   };
@@ -71,6 +76,10 @@ export default function App() {
     scrollTo('studio');
   };
 
+  if (window.location.pathname.replace(/\/+$/, '') === '/partnership') {
+    return <PartnershipPage />;
+  }
+
   return (
     <div className="site-app min-h-screen flex flex-col antialiased">
 
@@ -86,10 +95,9 @@ export default function App() {
           onExploreProjects={() => scrollTo('showcase')}
           onOpenStudio={() => scrollTo('studio')}
           onContact={() => scrollTo('inquire')}
-          customHeroImage={
+          customPosterImage={
             brandMedia.heroImage === DEFAULT_HERO_IMAGE ? undefined : brandMedia.heroImage
           }
-          onSelectPhoto={(photo) => setSelectedPhotoForModal(photo)}
         />
 
         <CompanyIntro />
