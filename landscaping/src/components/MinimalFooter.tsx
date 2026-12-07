@@ -1,10 +1,9 @@
 import React from 'react';
-import { ArrowUp, Image, Mail, MapPin, Phone } from 'lucide-react';
+import { ArrowUp, Mail, MapPin, Phone } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 
 interface MinimalFooterProps {
   customLogoUrl?: string | null;
-  onOpenAssetModal: () => void;
 }
 
 const disciplines = [
@@ -27,10 +26,7 @@ const exploreLinks = [
   { href: '#inquire', label: 'Book Consultation' },
 ];
 
-export const MinimalFooter: React.FC<MinimalFooterProps> = ({
-  customLogoUrl,
-  onOpenAssetModal,
-}) => {
+export const MinimalFooter: React.FC<MinimalFooterProps> = ({ customLogoUrl }) => {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -127,10 +123,6 @@ export const MinimalFooter: React.FC<MinimalFooterProps> = ({
           </div>
 
           <div className="footer-tools">
-            <button type="button" onClick={onOpenAssetModal}>
-              <Image className="h-4 w-4" aria-hidden="true" />
-              Manage photos &amp; logo
-            </button>
             <button type="button" onClick={scrollToTop}>
               Back to top
               <ArrowUp className="h-4 w-4" aria-hidden="true" />

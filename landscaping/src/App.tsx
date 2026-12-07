@@ -135,10 +135,7 @@ export default function App() {
       </main>
 
       {/* Minimal Footer */}
-      <MinimalFooter
-        customLogoUrl={brandMedia.logoUrl}
-        onOpenAssetModal={() => setIsAssetModalOpen(true)}
-      />
+      <MinimalFooter customLogoUrl={brandMedia.logoUrl} />
 
       <AssetManagerModal
         isOpen={isAssetModalOpen}
