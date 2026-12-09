@@ -11,8 +11,9 @@ booking. The experience also includes the project showcase and blueprint gallery
 multi-step Garden Planner, Garden Assistant, WhatsApp consultation form, and
 browser-persistent logo/video-poster/project photo uploads. The
 palette pairs forest green and sage with warm ivory and terracotta.
-The header's **Partnership** link opens a dedicated AGES and Thanal collaboration
-page in a new tab.
+The header's **Partnership** and **Products** links open dedicated pages in new
+tabs. The product catalog includes garden plants, materials, lighting, and
+other landscape categories with project-specific availability and pricing.
 
 ---
 
@@ -89,7 +90,8 @@ Any file placed inside `/public` is automatically served at the root URL (e.g. `
 
 The partnership page is available at `/partnership`. It uses the official AGES
 logo from [agesindia.org](https://www.agesindia.org/) and summarizes the
-collaboration scope and roles described in the consortium agreement.
+collaboration scope and roles described in the consortium agreement. The
+product catalog is available at `/products`.
 
 The desktop hero plays Tony Flanagan's looping 720p clip from
 [Pexels](https://www.pexels.com/video/b-roll-10-20737732/). At viewport widths
