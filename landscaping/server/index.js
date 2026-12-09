@@ -4,6 +4,11 @@ import path from 'node:path';
 import express from 'express';
 import { createServer as createViteServer } from 'vite';
 import { answerGardenAssistant } from './assistantChat.js';
+import {
+  createOrderHandler,
+  paymentStatusHandler,
+  verifyPaymentHandler,
+} from './paymentApi.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const isDevelopment = process.argv.includes('--dev');
@@ -59,6 +64,18 @@ app.post(
     const result = await answerGardenAssistant(request.body?.messages);
     return response.status(result.status).json(result.body);
   }
+);
+
+app.get('/api/payments/status', paymentStatusHandler);
+app.post(
+  '/api/payments/create-order',
+  rateLimit({ limit: 8, windowMs: 60 * 1000 }),
+  createOrderHandler
+);
+app.post(
+  '/api/payments/verify',
+  rateLimit({ limit: 12, windowMs: 60 * 1000 }),
+  verifyPaymentHandler
 );
 
 if (isDevelopment) {

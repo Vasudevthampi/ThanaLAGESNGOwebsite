@@ -92,6 +92,10 @@ The partnership page is available at `/partnership`. It uses the official AGES
 logo from [agesindia.org](https://www.agesindia.org/) and summarizes the
 collaboration scope and roles described in the consortium agreement. The
 product catalog is available at `/products`.
+The product page currently contains reference-only pots and grass listings,
+category filters, a cart and a checkout form. Reference prices are illustrative
+and cannot be paid. Razorpay checkout is gated off until the product catalog and
+prices are confirmed and the server-side payment configuration is enabled.
 
 The desktop hero plays Tony Flanagan's looping 720p clip from
 [Pexels](https://www.pexels.com/video/b-roll-10-20737732/). At viewport widths
@@ -113,11 +117,18 @@ carousel appears in the hero.
    keys.
 2. In Vercel, choose **Add New → Project** and import the GitHub repository.
 3. Use `npm run build` as the build command and `dist` as the output directory.
-   Vercel detects the `api/` directory for the Garden Assistant endpoint.
+   Vercel detects the `api/` directory for the Garden Assistant and payment endpoints.
 4. In Vercel project settings, add `GROQ_API_KEY` or `GEMINI_API_KEY` as an
    environment variable. Store it as a secret; never use a `VITE_` variable or
    put it in frontend code.
-5. Deploy the project and share the generated `*.vercel.app` URL with your
+5. Keep Razorpay disabled until real catalog prices are confirmed. To enable it
+   later, configure `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`,
+   `RAZORPAY_PAYMENTS_ENABLED=true`, and `STORE_CATALOG_CONFIRMED=true` as
+   server environment variables, and update all `referenceOnly` flags in
+   `shared/storeCatalog.js` after confirming the products and prices. Order
+   contact and delivery details are stored in Razorpay order notes for manual
+   fulfillment. Never expose `RAZORPAY_KEY_SECRET` in frontend code.
+6. Deploy the project and share the generated `*.vercel.app` URL with your
    client. Future pushes to GitHub will trigger deployments automatically.
 
 If the provider key is not configured, the website and quotation form still
