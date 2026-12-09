@@ -123,12 +123,22 @@ carousel appears in the hero.
    put it in frontend code.
 5. Keep Razorpay disabled until real catalog prices are confirmed. To enable it
    later, configure `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`,
-   `RAZORPAY_PAYMENTS_ENABLED=true`, and `STORE_CATALOG_CONFIRMED=true` as
-   server environment variables, and update all `referenceOnly` flags in
-   `shared/storeCatalog.js` after confirming the products and prices. Order
-   contact and delivery details are stored in Razorpay order notes for manual
-   fulfillment. Never expose `RAZORPAY_KEY_SECRET` in frontend code.
-6. Deploy the project and share the generated `*.vercel.app` URL with your
+   `RAZORPAY_PAYMENTS_ENABLED=true`, `STORE_CATALOG_CONFIRMED=true`, and
+   `STORE_PUBLIC_ORIGIN=https://your-production-domain` as server environment
+   variables. Set the origin to the exact HTTPS site origin (no path). Set
+   `PAYMENT_FIREWALL_CONFIGURED=true` only after completing the firewall step,
+   and do not clear `referenceOnly` in `shared/storeCatalog.js` until product
+   prices are confirmed. Requests to create or verify payments must come from
+   that origin and use JSON. Order contact and delivery details are stored in
+   Razorpay order notes for manual fulfillment. Never expose
+   `RAZORPAY_KEY_SECRET` in frontend code.
+6. Configure Vercel Firewall rate limits for `/api/payments/create-order` and
+   `/api/payments/verify` before enabling live payments. The application also
+   applies per-instance limits, but serverless instances do not share memory,
+   so those limits are only a fallback and are not a replacement for the
+   platform firewall. Use a limit of 8 create-order requests and 12 verification
+   requests per minute per IP, or tighter.
+7. Deploy the project and share the generated `*.vercel.app` URL with your
    client. Future pushes to GitHub will trigger deployments automatically.
 
 If the provider key is not configured, the website and quotation form still

@@ -21,6 +21,14 @@ app.use((request, response, next) => {
   response.setHeader('X-Content-Type-Options', 'nosniff');
   response.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
   response.setHeader('X-Frame-Options', 'DENY');
+  response.setHeader(
+    'Content-Security-Policy',
+    "base-uri 'self'; object-src 'none'; frame-ancestors 'none'"
+  );
+  response.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+  if (process.env.NODE_ENV === 'production') {
+    response.setHeader('Strict-Transport-Security', 'max-age=31536000');
+  }
   if (request.path.startsWith('/api/')) {
     response.setHeader('Cache-Control', 'no-store');
   }
@@ -67,16 +75,8 @@ app.post(
 );
 
 app.get('/api/payments/status', paymentStatusHandler);
-app.post(
-  '/api/payments/create-order',
-  rateLimit({ limit: 8, windowMs: 60 * 1000 }),
-  createOrderHandler
-);
-app.post(
-  '/api/payments/verify',
-  rateLimit({ limit: 12, windowMs: 60 * 1000 }),
-  verifyPaymentHandler
-);
+app.post('/api/payments/create-order', createOrderHandler);
+app.post('/api/payments/verify', verifyPaymentHandler);
 
 if (isDevelopment) {
   const vite = await createViteServer({

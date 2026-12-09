@@ -7,15 +7,54 @@ function invalidInput(message) {
   return Object.assign(new Error(message), { status: 400 });
 }
 
+function getConfiguredStoreOrigin() {
+  const configuredOrigin = process.env.STORE_PUBLIC_ORIGIN;
+  if (!configuredOrigin) return null;
+
+  let url;
+  try {
+    url = new URL(configuredOrigin);
+  } catch {
+    return null;
+  }
+
+  const isLocalHttpOrigin =
+    process.env.NODE_ENV !== 'production' &&
+    url.protocol === 'http:' &&
+    ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname);
+  if (
+    url.username ||
+    url.password ||
+    url.pathname !== '/' ||
+    url.search ||
+    url.hash ||
+    (url.protocol !== 'https:' && !isLocalHttpOrigin) ||
+    (configuredOrigin !== url.origin && configuredOrigin !== `${url.origin}/`)
+  ) {
+    return null;
+  }
+
+  return url.origin;
+}
+
+export function isStoreOriginAllowed(origin) {
+  const configuredOrigin = getConfiguredStoreOrigin();
+  return Boolean(configuredOrigin && origin === configuredOrigin);
+}
+
 export function getPaymentReadiness() {
-  const catalogIsConfirmed = storeProducts.every(
-    (product) => product.referenceOnly === false
-  );
+  const catalogIsConfirmed =
+    storeProducts.length > 0 &&
+    storeProducts.every(
+      (product) => product.referenceOnly === false
+    );
   const enabled =
     process.env.RAZORPAY_PAYMENTS_ENABLED === 'true' &&
     process.env.STORE_CATALOG_CONFIRMED === 'true' &&
+    process.env.PAYMENT_FIREWALL_CONFIGURED === 'true' &&
     Boolean(process.env.RAZORPAY_KEY_ID) &&
     Boolean(process.env.RAZORPAY_KEY_SECRET) &&
+    Boolean(getConfiguredStoreOrigin()) &&
     catalogIsConfirmed;
 
   return {
@@ -161,12 +200,13 @@ export async function createRazorpayOrder(items, customer) {
 
   const { lines, amountPaise } = calculateCart(items);
   const deliveryDetails = validateCustomer(customer);
+  const receipt = `th-${randomUUID()}`;
   const order = await razorpayRequest('/orders', {
     method: 'POST',
     body: JSON.stringify({
       amount: amountPaise,
       currency: 'INR',
-      receipt: `th-${randomUUID()}`,
+      receipt,
       notes: {
         customer_name: deliveryDetails.name,
         customer_email: deliveryDetails.email,
@@ -180,7 +220,8 @@ export async function createRazorpayOrder(items, customer) {
   if (
     typeof order.id !== 'string' ||
     order.amount !== amountPaise ||
-    order.currency !== 'INR'
+    order.currency !== 'INR' ||
+    order.receipt !== receipt
   ) {
     console.error('Razorpay returned an order that did not match the requested total.');
     throw Object.assign(new Error('The payment order could not be verified.'), { status: 502 });
@@ -214,7 +255,11 @@ export async function verifyRazorpayPayment({ orderId, paymentId, signature }) {
     order.id !== orderId ||
     payment.currency !== 'INR' ||
     payment.amount !== order.amount ||
-    order.currency !== 'INR'
+    order.currency !== 'INR' ||
+    order.amount_paid !== order.amount ||
+    !/^th-[a-f\d]{8}-[a-f\d]{4}-[a-f\d]{4}-[a-f\d]{4}-[a-f\d]{12}$/i.test(
+      order.receipt
+    )
   ) {
     throw Object.assign(new Error('The payment details do not match this order.'), {
       status: 400,
