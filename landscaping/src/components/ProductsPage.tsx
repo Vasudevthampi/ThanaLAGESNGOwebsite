@@ -1,10 +1,20 @@
-import React, { FormEvent, useEffect, useMemo, useRef, useState } from 'react';
+import React, {
+  FormEvent,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import {
   ArrowLeft,
+  ArrowRight,
   ArrowUpRight,
   CheckCircle2,
   CircleHelp,
   Flower2,
+  Pause,
+  Play,
   Minus,
   Package,
   Plus,
@@ -75,6 +85,11 @@ export const ProductsPage: React.FC = () => {
   const [cart, setCart] = useState<CartLine[]>([]);
   const [activeDialog, setActiveDialog] = useState<'cart' | 'checkout' | null>(null);
   const [cartNotice, setCartNotice] = useState('');
+  const [isCarouselPaused, setIsCarouselPaused] = useState(false);
+  const [isCarouselHovered, setIsCarouselHovered] = useState(false);
+  const [isCarouselFocused, setIsCarouselFocused] = useState(false);
+  const [isCarouselInView, setIsCarouselInView] = useState(false);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   const [checkoutError, setCheckoutError] = useState('');
   const [paymentMessage, setPaymentMessage] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -89,6 +104,7 @@ export const ProductsPage: React.FC = () => {
     address: '',
   });
   const dialogRef = useRef<HTMLElement>(null);
+  const productsCarouselRef = useRef<HTMLDivElement>(null);
 
   const visibleProducts = useMemo(
     () =>
@@ -110,6 +126,34 @@ export const ProductsPage: React.FC = () => {
   const subtotalPaise = cartDetails.reduce(
     (total, line) => total + line.product.pricePaise * line.quantity,
     0
+  );
+  const scrollProducts = useCallback(
+    (direction: -1 | 1) => {
+      const carousel = productsCarouselRef.current;
+      const firstCard = carousel?.querySelector<HTMLElement>('.product-card');
+      if (!carousel || !firstCard) return;
+
+      const maxScroll = carousel.scrollWidth - carousel.clientWidth;
+      if (maxScroll <= 1) return;
+
+      const gap = Number.parseFloat(window.getComputedStyle(carousel).gap) || 16;
+      const distance = firstCard.getBoundingClientRect().width + gap;
+      const nextPosition = carousel.scrollLeft + distance * direction;
+      const behavior = prefersReducedMotion ? 'auto' : 'smooth';
+
+      if (direction > 0) {
+        carousel.scrollTo({
+          left: nextPosition > maxScroll ? (carousel.scrollLeft >= maxScroll - 1 ? 0 : maxScroll) : nextPosition,
+          behavior,
+        });
+      } else {
+        carousel.scrollTo({
+          left: nextPosition < 0 ? maxScroll : nextPosition,
+          behavior,
+        });
+      }
+    },
+    [prefersReducedMotion]
   );
 
   useEffect(() => {
@@ -148,6 +192,57 @@ export const ProductsPage: React.FC = () => {
       }
     };
   }, []);
+
+  useEffect(() => {
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const updatePreference = () => setPrefersReducedMotion(preference.matches);
+    updatePreference();
+    preference.addEventListener('change', updatePreference);
+    return () => preference.removeEventListener('change', updatePreference);
+  }, []);
+
+  useEffect(() => {
+    productsCarouselRef.current?.scrollTo({ left: 0, behavior: 'auto' });
+  }, [activeCategory]);
+
+  useEffect(() => {
+    const carousel = productsCarouselRef.current;
+    if (!carousel) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsCarouselInView(entry.isIntersecting),
+      { threshold: 0.1 }
+    );
+    observer.observe(carousel);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const carousel = productsCarouselRef.current;
+    if (
+      isCarouselPaused ||
+      isCarouselHovered ||
+      isCarouselFocused ||
+      prefersReducedMotion ||
+      !isCarouselInView ||
+      !carousel ||
+      carousel.scrollWidth <= carousel.clientWidth + 1
+    ) {
+      return;
+    }
+
+    const intervalId = window.setInterval(() => scrollProducts(1), 4200);
+    return () => window.clearInterval(intervalId);
+  }, [
+    activeCategory,
+    isCarouselFocused,
+    isCarouselHovered,
+    isCarouselInView,
+    isCarouselPaused,
+    prefersReducedMotion,
+    scrollProducts,
+    visibleProducts.length,
+  ]);
 
   useEffect(() => {
     if (!activeDialog) return;
@@ -324,22 +419,15 @@ export const ProductsPage: React.FC = () => {
       <main>
         <section className="products-intro" aria-labelledby="products-title">
           <p className="products-eyebrow">Materials for meaningful outdoor spaces</p>
-          <h1 id="products-title">The details that bring a garden to life.</h1>
+          <h1 id="products-title">Pots, plants and grass for your garden.</h1>
           <p className="products-lead">
-            Browse a starter collection of pots, planters and lawn grass. We can
-            help you choose the right options for your site and style.
+            Find a starting point for your outdoor space. Browse our sample
+            collection and ask Thanal about current options and availability.
           </p>
           <a className="products-primary-link" href="#product-categories">
             Explore categories
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </a>
-          <div className="products-hero-image">
-            <img
-              src="/images/hero-stone-courtyard-16x9.jpg"
-              alt="A landscaped stone courtyard with layered tropical planting"
-            />
-            <span>Selected for Kerala gardens</span>
-          </div>
         </section>
 
         <section
@@ -390,7 +478,67 @@ export const ProductsPage: React.FC = () => {
             {cartNotice}
           </p>
 
-          <div className="products-grid">
+          <div
+            className="products-carousel-shell"
+            onMouseEnter={() => setIsCarouselHovered(true)}
+            onMouseLeave={() => setIsCarouselHovered(false)}
+            onTouchStart={() => setIsCarouselHovered(true)}
+            onTouchEnd={() => setIsCarouselHovered(false)}
+            onFocusCapture={() => setIsCarouselFocused(true)}
+            onBlurCapture={(event) => {
+              const nextTarget = event.relatedTarget;
+              if (!(nextTarget instanceof Node) || !event.currentTarget.contains(nextTarget)) {
+                setIsCarouselFocused(false);
+              }
+            }}
+          >
+            <div
+              className="products-carousel-controls"
+              role="group"
+              aria-label="Product carousel controls"
+            >
+              <p>
+                {prefersReducedMotion
+                  ? 'Automatic movement is paused by your motion preference.'
+                  : 'Products move automatically. Hover or focus to pause.'}
+              </p>
+              <div>
+                <button
+                  type="button"
+                  onClick={() => scrollProducts(-1)}
+                  aria-label="Show previous products"
+                >
+                  <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setIsCarouselPaused((paused) => !paused)}
+                  aria-label={isCarouselPaused ? 'Resume product carousel' : 'Pause product carousel'}
+                  aria-pressed={isCarouselPaused}
+                >
+                  {isCarouselPaused ? (
+                    <Play className="h-4 w-4" aria-hidden="true" />
+                  ) : (
+                    <Pause className="h-4 w-4" aria-hidden="true" />
+                  )}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => scrollProducts(1)}
+                  aria-label="Show next products"
+                >
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+            <div
+              className="products-grid products-carousel"
+              ref={productsCarouselRef}
+              role="region"
+              aria-label="Garden products"
+              aria-roledescription="carousel"
+              tabIndex={0}
+            >
             {visibleProducts.map((product) => {
               const Icon = categoryIcons[product.categoryId];
               return (
@@ -423,6 +571,7 @@ export const ProductsPage: React.FC = () => {
                 </article>
               );
             })}
+            </div>
           </div>
           {hasReferencePrices && (
             <p className="products-note">
