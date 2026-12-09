@@ -1,23 +1,21 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowRight, MapPin, Sparkles } from 'lucide-react';
-import { DEFAULT_HERO_VIDEO_POSTER } from '../utils/brandMedia';
 
 interface MinimalHeroProps {
   onExploreProjects: () => void;
   onOpenStudio: () => void;
   onContact: () => void;
-  customPosterImage?: string;
 }
 
 const DESKTOP_HERO_VIDEO = '/videos/tropical-garden-broll-720p.mp4';
 const MOBILE_HERO_VIDEO = '/videos/tropical-garden-mobile-360p.mp4';
 const MOBILE_HERO_VIDEO_POSTER = '/videos/tropical-garden-mobile-poster.jpeg';
+const DESKTOP_HERO_VIDEO_POSTER = '/videos/tropical-garden-broll-poster.jpeg';
 
 export const MinimalHero: React.FC<MinimalHeroProps> = ({
   onExploreProjects,
   onOpenStudio,
   onContact,
-  customPosterImage,
 }) => {
   const [isMobileViewport, setIsMobileViewport] = useState(
     () =>
@@ -54,12 +52,7 @@ export const MinimalHero: React.FC<MinimalHeroProps> = ({
         loop
         playsInline
         preload={prefersReducedMotion ? 'none' : 'metadata'}
-        poster={
-          customPosterImage ||
-          (isMobileViewport
-            ? MOBILE_HERO_VIDEO_POSTER
-            : DEFAULT_HERO_VIDEO_POSTER)
-        }
+        poster={isMobileViewport ? MOBILE_HERO_VIDEO_POSTER : DESKTOP_HERO_VIDEO_POSTER}
       >
         <source
           src={isMobileViewport ? MOBILE_HERO_VIDEO : DESKTOP_HERO_VIDEO}

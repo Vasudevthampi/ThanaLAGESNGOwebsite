@@ -1,19 +1,15 @@
-# Thanal Landscapes (തണൽ) — Website & Architectural Living Sanctuaries
+# AGES and Thanal Consortium — Website
 
-A responsive website for **Thanal Landscapes**, redesigned with an editorial,
-nature-inspired visual system while retaining the existing company information,
-services, projects, testimonials, contact details, and interactive features.
+A responsive website for the **AGES and Thanal Consortium**, with a clear
+description of each team's role and an editorial, nature-inspired visual
+system.
 
-The homepage brings together the company introduction, six service disciplines,
-Thanal's ecological philosophy, project showcases and galleries, client
-partnerships, before-and-after comparison, testimonials, and consultation
-booking. The experience also includes the project showcase and blueprint gallery,
-multi-step Garden Planner, Garden Assistant, WhatsApp consultation form, and
-browser-persistent logo/video-poster/project photo uploads. The
-palette pairs forest green and sage with warm ivory and terracotta.
-The header's **Partnership** and **Products** links open dedicated pages in new
-tabs. The product catalog includes garden plants, materials, lighting, and
-other landscape categories with project-specific availability and pricing.
+The homepage brings together services, a filtered garden-photo gallery,
+before-and-after comparison, a project-planning guide, a multi-step Garden
+Planner, an AI Garden Assistant, and a WhatsApp enquiry form. Visitors can also
+open dedicated consortium and garden-products pages. Product examples and
+prices are labelled as illustrative; payment is disabled for those samples.
+The palette pairs forest green and sage with warm ivory and terracotta.
 
 ---
 
@@ -174,10 +170,11 @@ work, but the Garden Assistant will be unavailable.
 │   ├── main.tsx
 │   ├── index.css
 │   ├── components/
-│   │   ├── LandscapeStudio.tsx # Garden planner and quotation handoff
-│   │   └── GardenAssistant.tsx # Gemini-powered garden help chat
-│   └── utils/
-│       └── brandMedia.ts
+│   │   ├── InteractiveShowcase.tsx # Filtered garden photos and lightbox
+│   │   ├── ProjectProcessSection.tsx # How a project gets started
+│   │   ├── LandscapeStudio.tsx # Garden planner and enquiry brief
+│   │   └── GardenAssistant.tsx # AI garden guidance
+└── vercel.json                # Page rewrites and security headers
 ```
 
 ---

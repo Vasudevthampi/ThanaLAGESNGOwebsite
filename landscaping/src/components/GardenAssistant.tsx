@@ -22,7 +22,7 @@ export const GardenAssistant: React.FC<GardenAssistantProps> = ({ onClose }) => 
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       role: 'assistant',
-      text: 'Hi! I can help you think through plants, layouts and materials for a garden in Kerala. What are you planning?',
+      text: 'Hi! I can help with garden ideas, plant choices and things to consider for a space in Kerala. What are you working on?',
     },
   ]);
   const [question, setQuestion] = useState('');
@@ -107,7 +107,7 @@ export const GardenAssistant: React.FC<GardenAssistantProps> = ({ onClose }) => 
               id="garden-assistant-heading"
               className="mt-0.5 text-sm font-semibold"
             >
-              Ask Thanal
+              Garden assistant
             </h2>
           </div>
         </div>

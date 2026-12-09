@@ -88,7 +88,7 @@ export const LandscapeStudio: React.FC<LandscapeStudioProps> = ({
 
   const handleRequestQuote = () => {
     const brief = [
-      'I would like a site consultation and quotation for a landscaping project.',
+      'I would like to discuss a landscaping project.',
       `Space: ${selectedSpace.title}`,
       `Approximate area: ${choices.area.toLocaleString('en-IN')} sq. ft.`,
       `Preferred style: ${selectedStyle.title}`,
@@ -122,7 +122,7 @@ export const LandscapeStudio: React.FC<LandscapeStudioProps> = ({
               <br className="hidden sm:block" /> with your ideas.
             </h2>
             <p className="mt-4 max-w-2xl text-sm leading-7 text-[var(--site-muted)] sm:text-base">
-              Tell us about your space and what matters to you. We’ll send your project brief to the Thanal team so they can help with a site-specific quotation.
+              Tell us about your space and what matters to you. We’ll add the details to a message for the project team, who can discuss the site and next steps with you.
             </p>
           </div>
           <div className="flex items-center gap-3 text-xs font-semibold text-[var(--site-muted)]">
@@ -304,7 +304,7 @@ export const LandscapeStudio: React.FC<LandscapeStudioProps> = ({
                     Where should we plan for?
                   </h3>
                   <p className="mt-1 text-sm text-[var(--site-muted)]">
-                    Share a location and an optional budget range for your quote request.
+                    Add a location and an optional budget range to help start the conversation.
                   </p>
                 </div>
                 <label className="block">
@@ -376,7 +376,7 @@ export const LandscapeStudio: React.FC<LandscapeStudioProps> = ({
                   onClick={handleRequestQuote}
                   className="inline-flex items-center gap-2 rounded-full bg-[var(--site-terracotta)] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#98563b]"
                 >
-                  Request a quotation
+                  Continue to contact
                   <ArrowRight className="h-4 w-4" />
                 </button>
               )}
@@ -393,13 +393,13 @@ export const LandscapeStudio: React.FC<LandscapeStudioProps> = ({
                 <Leaf className="h-6 w-6" />
               </div>
               <p className="studio-quote-label text-[10px] font-bold uppercase tracking-[0.18em]">
-                Your quotation brief
+                Your project brief
               </p>
               <h3 className="mt-2 font-serif text-2xl font-semibold sm:text-3xl">
                 A clear start for your project.
               </h3>
               <p className="studio-quote-intro mt-2 max-w-md text-xs leading-5">
-                We’ll include these details when you request a quotation from the Thanal team.
+                We’ll include these details when you contact the project team.
               </p>
 
               <dl className="mt-7 space-y-4">
@@ -453,7 +453,7 @@ export const LandscapeStudio: React.FC<LandscapeStudioProps> = ({
             <div className="relative mt-auto flex items-start gap-2 border-t border-white/15 pt-5">
               <Check className="mt-0.5 h-4 w-4 shrink-0 text-[var(--site-cream)]" />
               <p className="studio-quote-note text-[10px] leading-5">
-                Final recommendations and pricing are confirmed by the Thanal team after reviewing your site and project scope.
+                Recommendations and pricing depend on the site and agreed project scope.
               </p>
             </div>
 

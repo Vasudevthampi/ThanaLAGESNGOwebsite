@@ -34,7 +34,7 @@ export const GardenAssistantWidget: React.FC = () => {
         aria-controls="garden-assistant-popup"
       >
         <MessageCircle className="h-5 w-5" aria-hidden="true" />
-        <span>{isOpen ? 'Close' : 'Ask Thanal'}</span>
+        <span>{isOpen ? 'Close' : 'Garden help'}</span>
       </button>
     </div>
   );

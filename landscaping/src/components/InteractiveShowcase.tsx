@@ -1,10 +1,9 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { Maximize2, ZoomIn, ZoomOut, ChevronLeft, ChevronRight, X, MessageCircle, Sparkles } from 'lucide-react';
 import { THANAL_PHOTOS, LandscapePhoto } from '../data/photos';
 
 interface InteractiveShowcaseProps {
   onSelectForStudio?: (photo: LandscapePhoto) => void;
-  onInquireAboutDesign?: (designTitle: string) => void;
   selectedPhotoForModal?: LandscapePhoto | null;
   onClosePhotoModal?: () => void;
   onOpenPhotoModal?: (photo: LandscapePhoto) => void;
@@ -12,7 +11,6 @@ interface InteractiveShowcaseProps {
 
 export const InteractiveShowcase: React.FC<InteractiveShowcaseProps> = ({
   onSelectForStudio,
-  onInquireAboutDesign,
   selectedPhotoForModal,
   onClosePhotoModal,
   onOpenPhotoModal,
@@ -25,18 +23,21 @@ export const InteractiveShowcase: React.FC<InteractiveShowcaseProps> = ({
   const activeModalPhoto = selectedPhotoForModal || internalActivePhoto;
 
   const categories = [
-    { id: 'all', label: 'All Projects', count: THANAL_PHOTOS.length },
-    { id: 'lawn', label: 'Lawn Transformations', count: THANAL_PHOTOS.filter((p) => p.category === 'lawn').length },
-    { id: 'pebbles', label: 'Stone & Pebble Zen', count: THANAL_PHOTOS.filter((p) => p.category === 'pebbles').length },
-    { id: 'vertical', label: 'Vertical Green Walls', count: THANAL_PHOTOS.filter((p) => p.category === 'vertical').length },
-    { id: 'paths', label: 'Pathways & Steppers', count: THANAL_PHOTOS.filter((p) => p.category === 'paths').length },
-    { id: 'nooks', label: 'Courtyard Nooks', count: THANAL_PHOTOS.filter((p) => p.category === 'nooks').length },
+    { id: 'all', label: 'All photos', count: THANAL_PHOTOS.length },
+    { id: 'lawn', label: 'Lawns', count: THANAL_PHOTOS.filter((p) => p.category === 'lawn').length },
+    { id: 'pebbles', label: 'Stone & gravel', count: THANAL_PHOTOS.filter((p) => p.category === 'pebbles').length },
+    { id: 'vertical', label: 'Living walls', count: THANAL_PHOTOS.filter((p) => p.category === 'vertical').length },
+    { id: 'paths', label: 'Paths & paving', count: THANAL_PHOTOS.filter((p) => p.category === 'paths').length },
+    { id: 'nooks', label: 'Courtyards', count: THANAL_PHOTOS.filter((p) => p.category === 'nooks').length },
   ];
 
-  const filteredPhotos =
-    activeCategory === 'all'
-      ? THANAL_PHOTOS
-      : THANAL_PHOTOS.filter((p) => p.category === activeCategory);
+  const filteredPhotos = useMemo(
+    () =>
+      activeCategory === 'all'
+        ? THANAL_PHOTOS
+        : THANAL_PHOTOS.filter((photo) => photo.category === activeCategory),
+    [activeCategory],
+  );
 
   const handleOpenPhoto = (photo: LandscapePhoto) => {
     setZoomLevel(1);
@@ -58,28 +59,28 @@ export const InteractiveShowcase: React.FC<InteractiveShowcaseProps> = ({
   const handleNextPhoto = useCallback(() => {
     if (!activeModalPhoto) return;
     setZoomLevel(1);
-    const currentIndex = THANAL_PHOTOS.findIndex((p) => p.id === activeModalPhoto.id);
-    const nextIndex = (currentIndex + 1) % THANAL_PHOTOS.length;
-    const nextPhoto = THANAL_PHOTOS[nextIndex];
+    const currentIndex = filteredPhotos.findIndex((photo) => photo.id === activeModalPhoto.id);
+    const nextIndex = (currentIndex + 1) % filteredPhotos.length;
+    const nextPhoto = filteredPhotos[nextIndex];
     if (onOpenPhotoModal) {
       onOpenPhotoModal(nextPhoto);
     } else {
       setInternalActivePhoto(nextPhoto);
     }
-  }, [activeModalPhoto, onOpenPhotoModal]);
+  }, [activeModalPhoto, filteredPhotos, onOpenPhotoModal]);
 
   const handlePrevPhoto = useCallback(() => {
     if (!activeModalPhoto) return;
     setZoomLevel(1);
-    const currentIndex = THANAL_PHOTOS.findIndex((p) => p.id === activeModalPhoto.id);
-    const prevIndex = currentIndex === 0 ? THANAL_PHOTOS.length - 1 : currentIndex - 1;
-    const prevPhoto = THANAL_PHOTOS[prevIndex];
+    const currentIndex = filteredPhotos.findIndex((photo) => photo.id === activeModalPhoto.id);
+    const prevIndex = currentIndex === 0 ? filteredPhotos.length - 1 : currentIndex - 1;
+    const prevPhoto = filteredPhotos[prevIndex];
     if (onOpenPhotoModal) {
       onOpenPhotoModal(prevPhoto);
     } else {
       setInternalActivePhoto(prevPhoto);
     }
-  }, [activeModalPhoto, onOpenPhotoModal]);
+  }, [activeModalPhoto, filteredPhotos, onOpenPhotoModal]);
 
   // Keyboard navigation for Lightbox
   useEffect(() => {
@@ -95,7 +96,11 @@ export const InteractiveShowcase: React.FC<InteractiveShowcaseProps> = ({
   }, [activeModalPhoto, handleNextPhoto, handlePrevPhoto]);
 
   return (
-    <section id="showcase" className="py-16 sm:py-24 bg-white dark:bg-[#151715] border-t border-stone-200/80 dark:border-stone-800">
+    <section
+      id="showcase"
+      aria-labelledby="showcase-heading"
+      className="py-16 sm:py-24 bg-white dark:bg-[#151715] border-t border-stone-200/80 dark:border-stone-800"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
@@ -103,27 +108,34 @@ export const InteractiveShowcase: React.FC<InteractiveShowcaseProps> = ({
           <div>
             <div className="flex items-center gap-2 text-xs font-semibold text-emerald-800 dark:text-emerald-400 uppercase tracking-widest mb-2">
               <span className="w-5 h-0.5 bg-emerald-700 dark:bg-emerald-400"></span>
-              <span>Project Portfolio</span>
+              <span>Garden inspiration</span>
             </div>
-            <h2 className="font-serif text-2xl sm:text-4xl font-bold text-[#142318] dark:text-stone-100">
-              Outside, reimagined.
+            <h2 id="showcase-heading" className="font-serif text-2xl sm:text-4xl font-bold text-[#142318] dark:text-stone-100">
+              Find a detail for your space.
             </h2>
             <p className="text-sm text-stone-600 dark:text-stone-400 mt-1 max-w-xl">
-              A closer look at gardens and gathering places shaped by Thanal across Kerala.
+              Browse garden photos by feature, then open one to take a closer look.
+              Every site is different, so materials and planting are planned around the space.
             </p>
           </div>
 
-          <span className="text-xs text-stone-500 font-sans">
-            Showing {filteredPhotos.length} of {THANAL_PHOTOS.length} project photos
+          <span className="text-xs text-stone-500 font-sans" aria-live="polite">
+            Showing {filteredPhotos.length} of {THANAL_PHOTOS.length} photos
           </span>
         </div>
 
         {/* Minimal Category Tabs (Zero-pill button controls with active states) */}
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-3 mb-8 scrollbar-none">
+        <div
+          className="flex items-center gap-1.5 overflow-x-auto pb-3 mb-8 scrollbar-none"
+          role="group"
+          aria-label="Filter garden photos"
+        >
           {categories.map((cat) => (
             <button
               key={cat.id}
+              type="button"
               onClick={() => setActiveCategory(cat.id)}
+              aria-pressed={activeCategory === cat.id}
               className={`px-3.5 py-2 text-xs sm:text-sm font-medium rounded-lg whitespace-nowrap transition-all ${
                 activeCategory === cat.id
                   ? 'bg-[#172b1d] text-white shadow-xs'
@@ -171,15 +183,15 @@ export const InteractiveShowcase: React.FC<InteractiveShowcaseProps> = ({
                   <h3>{photo.title}</h3>
                   <p>{photo.description}</p>
                   <div className="project-tile-actions">
-                    <button onClick={() => handleOpenPhoto(photo)}>
-                      View project <Maximize2 className="h-3.5 w-3.5" />
+                    <button type="button" onClick={() => handleOpenPhoto(photo)}>
+                    View photo <Maximize2 className="h-3.5 w-3.5" />
                     </button>
                     <a
-                      href={`https://wa.me/919446394165?text=${encodeURIComponent(`Hi Thanal Landscapes, I like the "${photo.title}" design shown on your website. Could you provide details for my property?`)}`}
+                    href={`https://wa.me/919446394165?text=${encodeURIComponent(`Hello, I found the AGES and Thanal Consortium website and would like to ask about a garden like "${photo.title}".`)}`}
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      Inquire <MessageCircle className="h-3.5 w-3.5" />
+                    Ask about this <MessageCircle className="h-3.5 w-3.5" />
                     </a>
                   </div>
                 </div>
@@ -195,6 +207,7 @@ export const InteractiveShowcase: React.FC<InteractiveShowcaseProps> = ({
         <div
           role="dialog"
           aria-modal="true"
+          aria-labelledby="showcase-lightbox-heading"
           className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/90 backdrop-blur-md"
           onClick={handleClose}
         >
@@ -279,7 +292,7 @@ export const InteractiveShowcase: React.FC<InteractiveShowcaseProps> = ({
             {/* Modal Bottom Information & Actions */}
             <div className="p-4 sm:p-5 bg-stone-900 border-t border-stone-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="max-w-2xl">
-                <h3 className="font-serif text-lg font-bold text-white">
+                <h3 id="showcase-lightbox-heading" className="font-serif text-lg font-bold text-white">
                   {activeModalPhoto.title}
                 </h3>
                 <p className="text-xs text-stone-400 mt-1 leading-relaxed">
@@ -297,12 +310,12 @@ export const InteractiveShowcase: React.FC<InteractiveShowcaseProps> = ({
                     className="px-4 py-2 text-xs font-semibold text-stone-200 bg-stone-800 hover:bg-stone-700 rounded-lg flex items-center gap-1.5 transition-colors"
                   >
                     <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
-                    <span>Load in Studio</span>
+                    <span>Use as inspiration</span>
                   </button>
                 )}
 
                 <a
-                  href={`https://wa.me/919446394165?text=${encodeURIComponent(`Hi Thanal Landscapes, I want to inquire about designing a landscape similar to "${activeModalPhoto.title}".`)}`}
+                  href={`https://wa.me/919446394165?text=${encodeURIComponent(`Hello, I found the AGES and Thanal Consortium website and would like to discuss a garden like "${activeModalPhoto.title}".`)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-4 py-2 text-xs font-semibold text-emerald-950 bg-emerald-400 hover:bg-emerald-300 rounded-lg flex items-center gap-1.5 transition-colors"

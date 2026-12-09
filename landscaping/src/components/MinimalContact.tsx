@@ -6,7 +6,7 @@ interface MinimalContactProps {
 }
 
 const districtOptions = [
-  { value: 'Thiruvananthapuram', label: 'Thiruvananthapuram (Head Office)' },
+  { value: 'Thiruvananthapuram', label: 'Thiruvananthapuram' },
   { value: 'Kollam', label: 'Kollam' },
   { value: 'Pathanamthitta', label: 'Pathanamthitta' },
   { value: 'Alappuzha', label: 'Alappuzha' },
@@ -20,22 +20,24 @@ const districtOptions = [
   { value: 'Wayanad', label: 'Wayanad' },
   { value: 'Kannur', label: 'Kannur' },
   { value: 'Kasaragod', label: 'Kasaragod' },
-  { value: 'other', label: 'Other' },
+  { value: 'Karnataka', label: 'Karnataka' },
+  { value: 'Tamil Nadu', label: 'Tamil Nadu' },
+  { value: 'other', label: 'Another location' },
 ] as const;
 
 const propertyTypeOptions = [
-  { value: 'villa', label: 'Residential Villa / Grounds' },
-  { value: 'courtyard', label: 'Internal Courtyard Lightwell' },
-  { value: 'terrace', label: 'Rooftop / Sky Garden' },
-  { value: 'estate', label: 'Sprawling Estate / Resort' },
-  { value: 'commercial', label: 'Commercial / Institutional Campus' },
+  { value: 'villa', label: 'Home or villa garden' },
+  { value: 'courtyard', label: 'Courtyard' },
+  { value: 'terrace', label: 'Terrace or balcony' },
+  { value: 'estate', label: 'Farm, estate or resort' },
+  { value: 'commercial', label: 'Commercial or public space' },
 ] as const;
 
 const timelineOptions = [
-  { value: 'immediate', label: 'Immediate (Ready to break ground)' },
-  { value: '1_month', label: 'Within 1–2 Months' },
-  { value: '3_months', label: 'Next 3–6 Months (Planning phase)' },
-  { value: 'architectural_collab', label: 'Architect Inquiring for Client' },
+  { value: 'immediate', label: 'As soon as practical' },
+  { value: '1_month', label: 'In the next 1–2 months' },
+  { value: '3_months', label: 'In 3–6 months' },
+  { value: 'architectural_collab', label: 'Still planning' },
 ] as const;
 
 export const MinimalContact: React.FC<MinimalContactProps> = ({ initialNotes = '' }) => {
@@ -130,7 +132,7 @@ export const MinimalContact: React.FC<MinimalContactProps> = ({ initialNotes = '
 
     // Compose WhatsApp message directly to official number +91 9446394165
     const msg = encodeURIComponent(
-      `Hello, I found the AGES and Thanal Consortium website.\nMy name is ${name}.\nEmail: ${email}\nPhone: ${phone}\nLocation: ${district}, Kerala\nProject type: ${propertyTypeOptions.find((option) => option.value === propertyType)?.label}\nTiming: ${timelineOptions.find((option) => option.value === timeline)?.label}\nNotes: ${notes || 'I would like to talk about a landscape or garden project.'}`
+      `Hello, I found the AGES and Thanal Consortium website.\nMy name is ${name}.\nEmail: ${email}\nPhone: ${phone}\nLocation: ${district}\nProject type: ${propertyTypeOptions.find((option) => option.value === propertyType)?.label}\nTiming: ${timelineOptions.find((option) => option.value === timeline)?.label}\nNotes: ${notes || 'I would like to talk about a landscape or garden project.'}`
     );
 
     // Open WhatsApp
@@ -146,13 +148,13 @@ export const MinimalContact: React.FC<MinimalContactProps> = ({ initialNotes = '
         <div className="text-center max-w-2xl mx-auto mb-12">
           <div className="contact-kicker mb-3 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-semibold uppercase tracking-wider">
             <MapPin className="h-3.5 w-3.5" />
-            <span>Landscape consultation · Kerala</span>
+            <span>Landscape enquiries · Kerala &amp; nearby states</span>
           </div>
           <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#142318] dark:text-stone-100">
             Tell us what you have in mind
           </h2>
           <p className="text-sm text-stone-600 dark:text-stone-400 mt-2">
-            AGES helps coordinate the conversation; Thanal can advise on the landscape work.
+            AGES supports outreach and project coordination. Thanal brings landscape planning and site delivery.
           </p>
         </div>
 
@@ -205,9 +207,7 @@ export const MinimalContact: React.FC<MinimalContactProps> = ({ initialNotes = '
                 </a>
 
                 <a
-                  href="https://mail.google.com/mail/?view=cm&fs=1&to=thanaltvm%40gmail.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="mailto:thanaltvm@gmail.com"
                   className="office-contact-link group flex items-center justify-between rounded-xl border p-3.5 transition-colors"
                 >
                   <div className="flex items-center gap-3">
@@ -276,7 +276,7 @@ export const MinimalContact: React.FC<MinimalContactProps> = ({ initialNotes = '
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     <div>
                       <label htmlFor="inquiry-name" className="inquiry-label mb-1 block text-xs font-semibold">
-                        Your Full Name
+                        Name
                       </label>
                       <input
                         id="inquiry-name"
@@ -291,7 +291,7 @@ export const MinimalContact: React.FC<MinimalContactProps> = ({ initialNotes = '
 
                     <div>
                       <label htmlFor="inquiry-email" className="inquiry-label mb-1 block text-xs font-semibold">
-                        Email Address
+                        Email
                       </label>
                       <input
                         id="inquiry-email"
@@ -308,7 +308,7 @@ export const MinimalContact: React.FC<MinimalContactProps> = ({ initialNotes = '
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                       <label htmlFor="inquiry-phone" className="inquiry-label mb-1 block text-xs font-semibold">
-                        Phone / WhatsApp Number
+                        Phone or WhatsApp
                       </label>
                       <input
                         id="inquiry-phone"
@@ -323,7 +323,7 @@ export const MinimalContact: React.FC<MinimalContactProps> = ({ initialNotes = '
 
                     <div>
                       <label htmlFor="district-select" className="inquiry-label mb-1 block text-xs font-semibold">
-                        Site Location / District
+                        Site location
                       </label>
                       <div ref={districtSelectRef} className="district-select">
                         <button
@@ -392,7 +392,7 @@ export const MinimalContact: React.FC<MinimalContactProps> = ({ initialNotes = '
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     <div>
                       <label htmlFor="property-type" className="inquiry-label mb-1 block text-xs font-semibold">
-                        Property Category
+                        Type of space
                       </label>
                       <select
                         id="property-type"
@@ -410,7 +410,7 @@ export const MinimalContact: React.FC<MinimalContactProps> = ({ initialNotes = '
 
                     <div>
                       <label htmlFor="project-timeline" className="inquiry-label mb-1 block text-xs font-semibold">
-                        Expected Timeline
+                        When are you hoping to start?
                       </label>
                       <select
                         id="project-timeline"
@@ -429,14 +429,14 @@ export const MinimalContact: React.FC<MinimalContactProps> = ({ initialNotes = '
 
                   <div>
                     <label className="inquiry-label mb-1 block text-xs font-semibold">
-                      Project Notes &amp; Approximate Area
+                      Project notes and approximate area
                     </label>
                     <p className="inquiry-copy mb-2 text-xs leading-5">
-                      Project Vision, Footprint &amp; Specific Inquiries: Tell us about the space, terrain condition, whether civil house construction is complete, and any preference for water features, pergolas, or specific tree varieties.
+                      What would you like to change? You can include the approximate size, location details or features you have in mind.
                     </p>
                     <textarea
                       rows={3}
-                      placeholder="e.g. 1,500 sq.ft front lawn with natural stepping stones, perimeter palms, and courtyard terracotta urns..."
+                      placeholder="For example: a small courtyard that needs more shade and a place to sit."
                       value={notes}
                       onChange={(e) => setNotes(e.target.value)}
                       className="contact-input w-full rounded-xl border px-3.5 py-3 text-xs focus:outline-none focus:ring-2"

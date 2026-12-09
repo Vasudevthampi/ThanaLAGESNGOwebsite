@@ -6,25 +6,19 @@ import { CompanyIntro } from './components/CompanyIntro';
 import { ServicesSection } from './components/ServicesSection';
 import { PhilosophySection } from './components/PhilosophySection';
 import { InteractiveShowcase } from './components/InteractiveShowcase';
-import { PortfolioGallery } from './components/PortfolioGallery';
-import { PhotoGallery } from './components/PhotoGallery';
 import { InteractiveBeforeAfter } from './components/InteractiveBeforeAfter';
 import { ClientsSection } from './components/ClientsSection';
-import { TestimonialsSection } from './components/TestimonialsSection';
+import { ProjectProcessSection } from './components/ProjectProcessSection';
 import { LandscapeStudio } from './components/LandscapeStudio';
 import { MinimalContact } from './components/MinimalContact';
 import { MinimalFooter } from './components/MinimalFooter';
-import { AssetManagerModal } from './components/AssetManagerModal';
 import { PartnershipPage } from './components/PartnershipPage';
 import { ProductsPage } from './components/ProductsPage';
 import { GardenAssistantWidget } from './components/GardenAssistantWidget';
 import { LandscapePhoto } from './data/photos';
 import { sectionIdByPath } from './data/sectionRoutes';
-import { BrandMediaState, DEFAULT_HERO_IMAGE, getStoredBrandMedia } from './utils/brandMedia';
 
 export default function App() {
-  const [brandMedia, setBrandMedia] = useState<BrandMediaState>(getStoredBrandMedia);
-  const [isAssetModalOpen, setIsAssetModalOpen] = useState(false);
   const [selectedPhotoForModal, setSelectedPhotoForModal] =
     useState<LandscapePhoto | null>(null);
   const [studioReferencePhoto, setStudioReferencePhoto] =
@@ -35,14 +29,7 @@ export default function App() {
   useEffect(() => {
     const scrollToCurrentRoute = () => {
       const pathname = window.location.pathname.replace(/\/+$/, '') || '/';
-      const isContactLanding = pathname === '/contact';
-      const sectionId = isContactLanding
-        ? 'home'
-        : sectionIdByPath[pathname];
-
-      if (isContactLanding) {
-        window.history.replaceState(null, '', `/${window.location.search}`);
-      }
+      const sectionId = sectionIdByPath[pathname];
 
       if (sectionId) {
         const scroll = () => {
@@ -70,13 +57,6 @@ export default function App() {
     }
   };
 
-  const handleInquireAboutDesign = (designTitle: string) => {
-    setContactInitialNotes(
-      `I am interested in a landscaping design concept similar to "${designTitle}".`
-    );
-    scrollTo('inquire');
-  };
-
   const handleRequestQuote = (brief: string) => {
     setContactInitialNotes(brief);
     scrollTo('inquire');
@@ -102,22 +82,14 @@ export default function App() {
 
   return (
     <div className="site-app min-h-screen flex flex-col antialiased">
-
-      <MinimalNavbar
-        customLogoUrl={brandMedia.logoUrl}
-        onNavigateToSection={scrollTo}
-      />
+      <MinimalNavbar onNavigateToSection={scrollTo} />
 
       {/* Main Content Sections */}
       <main className="flex-1">
-
         <MinimalHero
           onExploreProjects={() => scrollTo('showcase')}
           onOpenStudio={() => scrollTo('studio')}
           onContact={() => scrollTo('inquire')}
-          customPosterImage={
-            brandMedia.heroImage === DEFAULT_HERO_IMAGE ? undefined : brandMedia.heroImage
-          }
         />
 
         <CompanyIntro />
@@ -126,23 +98,14 @@ export default function App() {
 
         <InteractiveShowcase
           onSelectForStudio={handleSelectPhotoForStudio}
-          onInquireAboutDesign={handleInquireAboutDesign}
           selectedPhotoForModal={selectedPhotoForModal}
           onClosePhotoModal={() => setSelectedPhotoForModal(null)}
           onOpenPhotoModal={(photo) => setSelectedPhotoForModal(photo)}
         />
 
-        <PortfolioGallery
-          projects={brandMedia.customProjects}
-          onOpenAssetModal={() => setIsAssetModalOpen(true)}
-          onSelectProjectForInquiry={handleInquireAboutDesign}
-        />
-
-        <PhotoGallery />
-
         <ClientsSection />
         <InteractiveBeforeAfter />
-        <TestimonialsSection />
+        <ProjectProcessSection />
 
         <LandscapeStudio
           onRequestQuote={handleRequestQuote}
@@ -151,18 +114,10 @@ export default function App() {
         />
 
         <MinimalContact initialNotes={contactInitialNotes} />
-
       </main>
 
       {/* Minimal Footer */}
-      <MinimalFooter customLogoUrl={brandMedia.logoUrl} />
-
-      <AssetManagerModal
-        isOpen={isAssetModalOpen}
-        onClose={() => setIsAssetModalOpen(false)}
-        brandMedia={brandMedia}
-        onUpdateMedia={setBrandMedia}
-      />
+      <MinimalFooter />
       <GardenAssistantWidget />
     </div>
   );

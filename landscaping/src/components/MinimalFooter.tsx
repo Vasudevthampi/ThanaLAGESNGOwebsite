@@ -2,10 +2,6 @@ import React from 'react';
 import { ArrowUp, Mail, MapPin, Phone } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 
-interface MinimalFooterProps {
-  customLogoUrl?: string | null;
-}
-
 const disciplines = [
   'Garden planning',
   'Paths, steps & walls',
@@ -16,17 +12,18 @@ const disciplines = [
 ];
 
 const exploreLinks = [
-  { href: '#portfolio', label: 'Villa Portfolio' },
-  { href: '#gallery', label: 'Project Gallery' },
-  { href: '#clients', label: 'Clients' },
-  { href: '#transformation', label: 'Site Transformations' },
+  { href: '#showcase', label: 'Garden ideas' },
+  { href: '#clients', label: 'Clients and collaborators' },
+  { href: '#transformation', label: 'Before and after' },
   { href: '#philosophy', label: 'Our approach' },
-  { href: '#testimonials', label: 'Testimonials' },
-  { href: '#studio', label: 'Garden Planner' },
-  { href: '#inquire', label: 'Book Consultation' },
+  { href: '#how-we-work', label: 'How we work' },
+  { href: '#studio', label: 'Garden planner' },
+  { href: '/products', label: 'Garden products' },
+  { href: '/partnership', label: 'About the consortium' },
+  { href: '#inquire', label: 'Contact' },
 ];
 
-export const MinimalFooter: React.FC<MinimalFooterProps> = ({ customLogoUrl }) => {
+export const MinimalFooter: React.FC = () => {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -38,7 +35,6 @@ export const MinimalFooter: React.FC<MinimalFooterProps> = ({ customLogoUrl }) =
           <div className="footer-brand">
             <div className="footer-consortium-lockup" aria-label="Thanal and AGES">
               <BrandLogo
-                customLogoUrl={customLogoUrl}
                 emblemUrl="/images/thanal-nav-logo.png"
                 size="lg"
                 light
@@ -101,7 +97,7 @@ export const MinimalFooter: React.FC<MinimalFooterProps> = ({ customLogoUrl }) =
               <Phone className="h-4 w-4" aria-hidden="true" />
               +91 9446394165
             </a>
-            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=thanaltvm%40gmail.com">
+            <a href="mailto:thanaltvm@gmail.com">
               <Mail className="h-4 w-4" aria-hidden="true" />
               thanaltvm@gmail.com
             </a>

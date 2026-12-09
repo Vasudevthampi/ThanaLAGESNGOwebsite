@@ -24,7 +24,6 @@ const services = [
       'Plant and material suggestions',
       'An estimate based on the agreed scope',
     ],
-    timeline: 'Timing agreed after the first discussion',
   },
   {
     index: '02',
@@ -39,7 +38,6 @@ const services = [
       'Drainage and edge details',
       'Work coordinated with the site team',
     ],
-    timeline: 'Timing agreed after the first discussion',
   },
   {
     index: '03',
@@ -54,7 +52,6 @@ const services = [
       'Water movement and drainage plan',
       'Care guidance for the finished feature',
     ],
-    timeline: 'Timing agreed after the first discussion',
   },
   {
     index: '04',
@@ -69,7 +66,6 @@ const services = [
       'Watering and drainage considerations',
       'A phased plan where needed',
     ],
-    timeline: 'Timing agreed after the first discussion',
   },
   {
     index: '05',
@@ -84,7 +80,6 @@ const services = [
       'Drainage and watering considerations',
       'Coordination with the building team',
     ],
-    timeline: 'Timing agreed after the first discussion',
   },
   {
     index: '06',
@@ -99,7 +94,6 @@ const services = [
       'Seasonal maintenance suggestions',
       'Follow-up support by arrangement',
     ],
-    timeline: 'Timing agreed after the first discussion',
   },
 ];
 
@@ -183,14 +177,15 @@ export const ServicesSection: React.FC = () => {
                       </li>
                     ))}
                   </ul>
-                  <p className="service-timeline">
-                    {service.timeline}
-                  </p>
                 </div>
               </article>
             );
           })}
         </div>
+        <p className="services-note">
+          Scope, timing and responsibilities are agreed after an initial
+          conversation.
+        </p>
       </div>
     </section>
   );

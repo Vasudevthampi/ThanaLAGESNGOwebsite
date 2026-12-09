@@ -6,18 +6,14 @@ import {
   ArrowUpRight,
   ChevronDown,
   Handshake,
-  MessageCircle,
   Package,
-  Phone,
 } from 'lucide-react';
 
 interface MinimalNavbarProps {
-  customLogoUrl?: string | null;
   onNavigateToSection: (id: string) => void;
 }
 
 export const MinimalNavbar: React.FC<MinimalNavbarProps> = ({
-  customLogoUrl,
   onNavigateToSection,
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -60,7 +56,6 @@ export const MinimalNavbar: React.FC<MinimalNavbarProps> = ({
           aria-label="Thanal and AGES Consortium home"
         >
           <BrandLogo
-            customLogoUrl={customLogoUrl}
             emblemUrl="/images/thanal-nav-logo.png"
             light
             size="md"
@@ -135,31 +130,12 @@ export const MinimalNavbar: React.FC<MinimalNavbarProps> = ({
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
           </a>
 
-          <a
-            href="tel:+919446394165"
-            className="site-header-phone-icon"
-            aria-label="Call Thanal Landscapes at +91 9446394165"
-            title="Call Thanal Head Office: +91 9446394165"
-          >
-            <Phone className="h-4 w-4" aria-hidden="true" />
-          </a>
-
-          <a
-            href="https://wa.me/919446394165?text=Hello%20Thanal%20Landscapes%2C%20I%20would%20like%20to%20discuss%20a%20landscaping%20project."
-            target="_blank"
-            rel="noopener noreferrer"
-            className="site-header-whatsapp-action"
-          >
-            <MessageCircle className="h-4 w-4" aria-hidden="true" />
-            <span>WhatsApp</span>
-          </a>
-
           <button
             type="button"
             onClick={() => handleNavClick('inquire')}
             className="site-header-project-cta"
           >
-            Book a consultation
+            Start a project
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
@@ -187,25 +163,9 @@ export const MinimalNavbar: React.FC<MinimalNavbarProps> = ({
             <span>Products</span>
           </a>
 
-          <a
-            href="tel:+919446394165"
-            className="text-xs font-semibold text-stone-700"
-            aria-label="Call Thanal Landscapes"
-          >
-            Call
-          </a>
-
-          <a
-            href="https://wa.me/919446394165?text=Hello%20Thanal%20Landscapes%2C%20I%20would%20like%20to%20discuss%20a%20landscaping%20project."
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-xs font-semibold text-emerald-900"
-          >
-            WhatsApp
-          </a>
-
           <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            type="button"
+            onClick={() => setMobileMenuOpen((open) => !open)}
             className="text-xs font-semibold text-stone-700 cursor-pointer"
             aria-label="Toggle navigation menu"
             aria-expanded={mobileMenuOpen}
@@ -240,7 +200,7 @@ export const MinimalNavbar: React.FC<MinimalNavbarProps> = ({
             onClick={() => handleNavClick('inquire')}
             className="site-header-project-cta w-full justify-between"
           >
-            Book a consultation
+            Start a project
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </button>
 
@@ -253,7 +213,7 @@ export const MinimalNavbar: React.FC<MinimalNavbarProps> = ({
             </a>
 
             <a
-              href="https://wa.me/919446394165?text=Hello%20Thanal%20Landscapes%2C%20I%20would%20like%20to%20discuss%20a%20landscaping%20project."
+              href="https://wa.me/919446394165?text=Hello%20AGES%20and%20Thanal%20Consortium%2C%20I%20would%20like%20to%20discuss%20a%20garden%20project."
               target="_blank"
               rel="noopener noreferrer"
               className="text-xs font-semibold text-emerald-950 dark:text-emerald-200"

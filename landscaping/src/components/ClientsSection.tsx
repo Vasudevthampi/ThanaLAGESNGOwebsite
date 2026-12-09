@@ -1,10 +1,10 @@
 import React from 'react';
 
 const clients = [
-  'Santhigiri Asramam',
+  'Santhigiri Ashram',
   'UST Global',
   'Hamnet Builders',
-  'Marabsalious College',
+  'Mar Baselios College',
   'International Stadium, Karyavattam',
   'Rajadhani College, Nagarur',
   'KIMSAT Hospital, Kadakkal',
@@ -21,13 +21,13 @@ export const ClientsSection: React.FC = () => (
   >
     <div className="mx-auto mb-6 max-w-7xl px-4 text-center sm:px-6 lg:px-8">
       <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-emerald-800 dark:text-emerald-400">
-        Past projects &amp; collaborators
+        Selected clients &amp; collaborators
       </p>
       <h2
         id="clients-heading"
         className="font-serif text-xl font-bold text-[#142318] dark:text-stone-100 sm:text-2xl"
       >
-        Places and organisations connected to our work
+        A few organisations connected to our work
       </h2>
     </div>
 

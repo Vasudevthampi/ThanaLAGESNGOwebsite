@@ -1,14 +1,7 @@
 import React, { useState } from 'react';
-import { ArrowLeftRight, CheckCircle2 } from 'lucide-react';
+import { ArrowLeftRight } from 'lucide-react';
 
 type ViewMode = 'slider' | 'before' | 'after';
-
-const steps = [
-  { title: 'Prepare the ground', desc: 'Clear and shape the area for the new lawn.' },
-  { title: 'Lay fresh turf', desc: 'Install new grass to create a softer garden floor.' },
-  { title: 'Set the pathway', desc: 'Place stepping stones for an easy garden route.' },
-  { title: 'Finish the planting', desc: 'Add greenery to bring the outdoor space together.' },
-];
 
 export const InteractiveBeforeAfter: React.FC = () => {
   const [sliderPosition, setSliderPosition] = useState(50);
@@ -139,19 +132,6 @@ export const InteractiveBeforeAfter: React.FC = () => {
           <span className="transformation-frame-caption">
             Garden landscaping · Kerala
           </span>
-        </div>
-
-        <div className="transformation-steps">
-          {steps.map((step, index) => (
-            <article key={step.title} className="transformation-step">
-              <div className="transformation-step-number">
-                <span>{String(index + 1).padStart(2, '0')}</span>
-                <CheckCircle2 className="h-4 w-4" />
-              </div>
-              <h3>{step.title}</h3>
-              <p>{step.desc}</p>
-            </article>
-          ))}
         </div>
       </div>
     </section>
