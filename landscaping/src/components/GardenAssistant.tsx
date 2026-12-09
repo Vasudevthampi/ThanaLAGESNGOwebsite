@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Bot, LoaderCircle, MessageCircle, Send, Sparkles } from 'lucide-react';
+import { Bot, LoaderCircle, MessageCircle, Send, Sparkles, X } from 'lucide-react';
 
 interface ChatMessage {
   role: 'user' | 'assistant';
@@ -14,7 +14,11 @@ const starterQuestions = [
 
 const requestTimeoutMs = 30_000;
 
-export const GardenAssistant: React.FC = () => {
+interface GardenAssistantProps {
+  onClose: () => void;
+}
+
+export const GardenAssistant: React.FC<GardenAssistantProps> = ({ onClose }) => {
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       role: 'assistant',
@@ -84,34 +88,44 @@ export const GardenAssistant: React.FC = () => {
 
   return (
     <section
+      role="dialog"
+      aria-modal="false"
       aria-labelledby="garden-assistant-heading"
-      className="mt-8 overflow-hidden rounded-3xl border border-[var(--site-line)] bg-white shadow-[0_16px_50px_rgba(31,58,44,0.06)]"
+      className="garden-assistant-panel overflow-hidden rounded-3xl border border-[var(--site-line)] bg-white shadow-[0_16px_50px_rgba(31,58,44,0.18)]"
     >
-      <div className="grid lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
-        <div className="flex flex-col justify-center bg-[var(--site-green)] p-6 text-[var(--site-cream)] sm:p-8">
-          <div className="mb-5 grid h-12 w-12 place-items-center rounded-2xl bg-[var(--site-cream)] text-[var(--site-green)]">
-            <Bot className="h-6 w-6" aria-hidden="true" />
+      <div className="flex items-center justify-between gap-3 bg-[var(--site-green)] px-4 py-3.5 text-[var(--site-cream)]">
+        <div className="flex min-w-0 items-center gap-3">
+          <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[var(--site-cream)] text-[var(--site-green)]">
+            <Bot className="h-5 w-5" aria-hidden="true" />
           </div>
-          <p className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] text-[#d9c3a5]">
-            <Sparkles className="h-3.5 w-3.5" />
-            A little garden guidance
-          </p>
-          <h2
-            id="garden-assistant-heading"
-            className="mt-2 font-serif text-2xl font-semibold sm:text-3xl"
-          >
-            Ask the garden assistant.
-          </h2>
-          <p className="mt-3 max-w-sm text-xs leading-6 text-white/75 sm:text-sm">
-            Ask about plants, layouts or materials. Need a project quote? Build your brief in the planner and request a consultation.
-          </p>
-          <div className="mt-6 flex items-center gap-2 text-[10px] text-white/65">
-            <MessageCircle className="h-3.5 w-3.5" />
-            AI guidance · No final prices or site guarantees
+          <div>
+            <p className="inline-flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-[0.15em] text-[#d9c3a5]">
+              <Sparkles className="h-3 w-3" />
+              Garden guidance
+            </p>
+            <h2
+              id="garden-assistant-heading"
+              className="mt-0.5 text-sm font-semibold"
+            >
+              Ask Thanal
+            </h2>
           </div>
         </div>
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close garden assistant"
+          className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-white/80 transition hover:bg-white/10 hover:text-white"
+        >
+          <X className="h-4 w-4" aria-hidden="true" />
+        </button>
+      </div>
 
-        <div className="p-4 sm:p-6">
+      <div className="p-3 sm:p-4">
+        <div className="mb-3 flex items-center gap-2 text-[10px] text-[var(--site-muted)]">
+          <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+          AI guidance · No final prices or site guarantees
+        </div>
           <div
             role="log"
             aria-label="Garden assistant conversation"
@@ -194,7 +208,6 @@ export const GardenAssistant: React.FC = () => {
               )}
             </button>
           </form>
-        </div>
       </div>
     </section>
   );

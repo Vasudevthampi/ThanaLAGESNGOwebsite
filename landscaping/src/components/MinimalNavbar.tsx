@@ -7,6 +7,7 @@ import {
   ChevronDown,
   Handshake,
   MessageCircle,
+  Package,
   Phone,
 } from 'lucide-react';
 
@@ -123,6 +124,18 @@ export const MinimalNavbar: React.FC<MinimalNavbarProps> = ({
           </a>
 
           <a
+            href="/products"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="site-header-partnership-action"
+            aria-label="View garden products in a new tab"
+          >
+            <Package className="h-4 w-4" aria-hidden="true" />
+            <span>Products</span>
+            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </a>
+
+          <a
             href="tel:+919446394165"
             className="site-header-phone-icon"
             aria-label="Call Thanal Landscapes at +91 9446394165"
@@ -162,6 +175,16 @@ export const MinimalNavbar: React.FC<MinimalNavbarProps> = ({
           >
             <Handshake className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Partnership</span>
+          </a>
+          <a
+            href="/products"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="site-header-partnership-mobile"
+            aria-label="View garden products in a new tab"
+          >
+            <Package className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Products</span>
           </a>
 
           <a

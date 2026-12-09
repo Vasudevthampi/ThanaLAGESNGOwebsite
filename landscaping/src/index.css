@@ -97,6 +97,75 @@ a:focus-visible {
   color: var(--site-ink);
 }
 
+.garden-assistant-widget {
+  position: fixed;
+  z-index: 90;
+  right: max(1.25rem, env(safe-area-inset-right));
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+
+.garden-assistant-popup {
+  width: min(24rem, calc(100vw - 2rem));
+  max-height: min(42rem, calc(100dvh - 7rem));
+}
+
+.garden-assistant-popup[hidden] {
+  display: none;
+}
+
+.garden-assistant-panel {
+  display: flex;
+  max-height: min(42rem, calc(100dvh - 7rem));
+  flex-direction: column;
+}
+
+.garden-assistant-panel > div:last-child {
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.garden-assistant-panel [role="log"] {
+  min-height: 9rem;
+  max-height: min(22rem, 42dvh);
+}
+
+.garden-assistant-launcher {
+  display: inline-flex;
+  min-height: 3.25rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  border: 1px solid rgba(255, 254, 250, 0.35);
+  border-radius: 9999px;
+  background: #1f3a2c;
+  padding: 0 1.15rem;
+  color: #fffefa;
+  font-size: 0.8rem;
+  font-weight: 700;
+  box-shadow: 0 10px 28px rgba(18, 38, 26, 0.24);
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.garden-assistant-launcher:hover {
+  transform: translateY(-2px);
+  background: #294a34;
+}
+
+@media (max-width: 480px) {
+  .garden-assistant-widget {
+    right: max(0.75rem, env(safe-area-inset-right));
+    bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+
+  .garden-assistant-popup {
+    width: calc(100vw - 1.5rem);
+  }
+}
+
 /* Navigation */
 .site-header {
   border-bottom: 1px solid rgba(230, 236, 223, 0.16);

@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { ArrowLeft, ArrowRight, Check, Leaf, MapPin, Sprout } from 'lucide-react';
-import { GardenAssistant } from './GardenAssistant';
 import type { LandscapePhoto } from '../data/photos';
 
 type SpaceType = 'home-garden' | 'courtyard' | 'terrace' | 'commercial';
@@ -468,7 +467,6 @@ export const LandscapeStudio: React.FC<LandscapeStudioProps> = ({
           </aside>
         </div>
 
-        <GardenAssistant />
       </div>
     </section>
   );

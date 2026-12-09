@@ -16,6 +16,8 @@ import { MinimalContact } from './components/MinimalContact';
 import { MinimalFooter } from './components/MinimalFooter';
 import { AssetManagerModal } from './components/AssetManagerModal';
 import { PartnershipPage } from './components/PartnershipPage';
+import { ProductsPage } from './components/ProductsPage';
+import { GardenAssistantWidget } from './components/GardenAssistantWidget';
 import { LandscapePhoto } from './data/photos';
 import { sectionIdByPath } from './data/sectionRoutes';
 import { BrandMediaState, DEFAULT_HERO_IMAGE, getStoredBrandMedia } from './utils/brandMedia';
@@ -89,6 +91,15 @@ export default function App() {
     return <PartnershipPage />;
   }
 
+  if (window.location.pathname.replace(/\/+$/, '') === '/products') {
+    return (
+      <>
+        <ProductsPage />
+        <GardenAssistantWidget />
+      </>
+    );
+  }
+
   return (
     <div className="site-app min-h-screen flex flex-col antialiased">
 
@@ -152,6 +163,7 @@ export default function App() {
         brandMedia={brandMedia}
         onUpdateMedia={setBrandMedia}
       />
+      <GardenAssistantWidget />
     </div>
   );
 }
