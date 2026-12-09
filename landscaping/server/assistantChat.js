@@ -1,5 +1,10 @@
-import 'dotenv/config';
+import dotenv from 'dotenv';
 import { GoogleGenAI } from '@google/genai';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const appRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+dotenv.config({ path: path.join(appRoot, '.env') });
 
 const groqApiKey =
   process.env.GROQ_API_KEY ||
@@ -17,6 +22,12 @@ function safeProviderError(error) {
     .replace(/AIza[0-9A-Za-z_-]{20,}/g, '[redacted]')
     .replace(/Bearer\s+\S+/gi, '******')
     .slice(0, 500);
+}
+
+function providerErrorStatus(error) {
+  if (!error || typeof error !== 'object') return null;
+  const status = 'status' in error ? error.status : null;
+  return typeof status === 'number' ? status : null;
 }
 
 function isProviderRateLimit(error) {
@@ -151,7 +162,19 @@ export async function answerGardenAssistant(messages) {
     }
     return { status: 200, body: { reply: limitWords(text, 55) } };
   } catch (error) {
-    console.error('Garden assistant response failed:', safeProviderError(error));
+    const status = providerErrorStatus(error);
+    const message = safeProviderError(error);
+    console.error(
+      'Garden assistant provider request failed:',
+      JSON.stringify({ provider: groqApiKey ? 'groq' : 'gemini', status, message })
+    );
+    if (process.env.NODE_ENV !== 'production') {
+      const statusText = status ? ` (HTTP ${status})` : '';
+      return {
+        status: 502,
+        body: { error: `Garden assistant provider error${statusText}: ${message}` },
+      };
+    }
     if (isProviderRateLimit(error)) {
       return {
         status: 429,
