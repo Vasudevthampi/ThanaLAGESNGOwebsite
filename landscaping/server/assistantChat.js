@@ -42,6 +42,12 @@ function isProviderRateLimit(error) {
   );
 }
 
+function isProviderDailyQuota(error) {
+  return /(?:per\s*day.{0,80}limit exceeded|daily.{0,80}quota|quota.{0,80}per\s*day)/i.test(
+    safeProviderError(error)
+  );
+}
+
 function isProviderUnavailable(error) {
   return Boolean(
     error &&
@@ -168,20 +174,17 @@ export async function answerGardenAssistant(messages) {
       'Garden assistant provider request failed:',
       JSON.stringify({ provider: groqApiKey ? 'groq' : 'gemini', status, message })
     );
+    if (isProviderRateLimit(error)) {
+      const errorMessage = isProviderDailyQuota(error)
+        ? 'The Gemini daily request quota has been reached. Try again after it resets, or configure a provider with more available requests.'
+        : 'The AI provider is rate-limiting requests. Please wait a little and try again.';
+      return { status: 429, body: { error: errorMessage } };
+    }
     if (process.env.NODE_ENV !== 'production') {
       const statusText = status ? ` (HTTP ${status})` : '';
       return {
         status: 502,
         body: { error: `Garden assistant provider error${statusText}: ${message}` },
-      };
-    }
-    if (isProviderRateLimit(error)) {
-      return {
-        status: 429,
-        body: {
-          error:
-            'The AI service has reached its current request limit. Please wait a little and try again.',
-        },
       };
     }
     if (isProviderUnavailable(error)) {
