@@ -52,7 +52,7 @@ export const MinimalNavbar: React.FC<MinimalNavbarProps> = ({
             event.preventDefault();
             handleNavClick('home');
           }}
-          className="flex items-center text-left group transition-opacity hover:opacity-95 cursor-pointer"
+          className="site-header-brand-lockup flex items-center text-left group transition-opacity hover:opacity-95 cursor-pointer"
           aria-label="Thanal and AGES Consortium home"
         >
           <BrandLogo
@@ -63,6 +63,14 @@ export const MinimalNavbar: React.FC<MinimalNavbarProps> = ({
             showTagline={false}
             showEmblem={true}
           />
+          <span className="site-header-brand-divider" aria-hidden="true" />
+          <span className="site-header-ages-logo-wrap">
+            <img
+              src="/images/ages-logo.svg"
+              alt="Agriculture and Ecosystem Management Group (AGES)"
+              className="site-header-ages-logo"
+            />
+          </span>
         </a>
 
         <nav

@@ -179,6 +179,37 @@ a:focus-visible {
   height: 5.25rem;
 }
 
+.site-header-brand-lockup {
+  flex: 0 0 auto;
+  gap: clamp(0.55rem, 1.1vw, 1rem);
+}
+
+.site-header-brand-divider {
+  width: 1px;
+  height: 2rem;
+  background: rgba(247, 243, 232, 0.35);
+}
+
+.site-header-ages-logo-wrap {
+  display: grid;
+  width: 5.4rem;
+  height: 2.65rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgba(247, 243, 232, 0.45);
+  border-radius: 0.35rem;
+  background: #fffdf7;
+  padding: 0.2rem 0.35rem;
+}
+
+.site-header-ages-logo {
+  display: block;
+  width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  filter: contrast(1.35) brightness(0.68);
+}
+
 .site-navigation-link,
 .site-navigation-explore > summary {
   display: inline-flex;
@@ -314,8 +345,26 @@ a:focus-visible {
     gap: 0.5rem;
   }
 
-  .site-header .site-header-inner > a:first-child img {
+  .site-header .site-header-brand-lockup > div > img {
     height: 2.375rem;
+  }
+
+  .site-header-brand-lockup {
+    gap: 0.4rem;
+  }
+
+  .site-header-brand-divider {
+    height: 1.65rem;
+  }
+
+  .site-header-ages-logo-wrap {
+    width: 3.5rem;
+    height: 1.8rem;
+    padding: 0.15rem 0.25rem;
+  }
+
+  .site-header .site-header-partnership-mobile span {
+    display: none;
   }
 
   .site-header .site-header-mobile-actions {
