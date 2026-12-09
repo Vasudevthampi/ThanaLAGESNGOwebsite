@@ -57,7 +57,7 @@ export const MinimalNavbar: React.FC<MinimalNavbarProps> = ({
             handleNavClick('home');
           }}
           className="flex items-center text-left group transition-opacity hover:opacity-95 cursor-pointer"
-          aria-label="Thanal Landscapes Home"
+          aria-label="Thanal and AGES Consortium home"
         >
           <BrandLogo
             customLogoUrl={customLogoUrl}
@@ -116,10 +116,10 @@ export const MinimalNavbar: React.FC<MinimalNavbarProps> = ({
             target="_blank"
             rel="noopener noreferrer"
             className="site-header-partnership-action"
-            aria-label="View the AGES and Thanal partnership in a new tab"
+            aria-label="View the AGES and Thanal Consortium in a new tab"
           >
             <Handshake className="h-4 w-4" aria-hidden="true" />
-            <span>Partnership</span>
+            <span>Consortium</span>
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
           </a>
 
@@ -171,10 +171,10 @@ export const MinimalNavbar: React.FC<MinimalNavbarProps> = ({
             target="_blank"
             rel="noopener noreferrer"
             className="site-header-partnership-mobile"
-            aria-label="View the AGES and Thanal partnership in a new tab"
+            aria-label="View the AGES and Thanal Consortium in a new tab"
           >
             <Handshake className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Partnership</span>
+            <span>Consortium</span>
           </a>
           <a
             href="/products"

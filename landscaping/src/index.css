@@ -2839,6 +2839,28 @@ section[aria-labelledby="clients-heading"] > div:first-child > p {
   max-width: 29rem;
 }
 
+.footer-consortium-lockup {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.footer-consortium-lockup > span {
+  color: #e8b99f;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+}
+
+.footer-consortium-lockup > img {
+  width: auto;
+  max-width: 8rem;
+  height: 3rem;
+  border-radius: 0.2rem;
+  background: #fff;
+  padding: 0.35rem;
+  object-fit: contain;
+}
+
 .footer-tagline {
   margin: 1.25rem 0 0.8rem;
   color: #e8b99f;

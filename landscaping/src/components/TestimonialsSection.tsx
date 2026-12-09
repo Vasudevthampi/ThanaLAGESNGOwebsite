@@ -36,11 +36,11 @@ export const TestimonialsSection: React.FC = () => (
     <div className="section-shell">
       <div className="testimonials-heading">
         <p className="section-eyebrow">
-          <span>Client Realities</span>
+          <span>Client voices</span>
           <span aria-hidden="true">·</span>
-          <span>Architectural Proof</span>
+          <span>Shared experiences</span>
         </p>
-        <h2 id="testimonials-heading">Voices from Living Sanctuaries</h2>
+        <h2 id="testimonials-heading">What people have said about the work</h2>
       </div>
 
       <div className="testimonials-grid">

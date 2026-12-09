@@ -69,29 +69,31 @@ export const MinimalHero: React.FC<MinimalHeroProps> = ({
       <div className="hero-stage-shade absolute inset-0" />
 
       <div className="hero-stage-topline">
-        <span>THANAL LANDSCAPES</span>
+        <span>THANAL LANDSCAPES × AGES CONSORTIUM</span>
         <span className="hero-stage-location">
           <MapPin className="h-3.5 w-3.5" />
-          KERALA · EST. 2003
+          KERALA · SOCIETY T.889/03
         </span>
       </div>
 
       <div className="hero-stage-content">
-        <p className="hero-stage-kicker">REGISTERED SOCIETY T.889/03</p>
+        <p className="hero-stage-kicker">
+          AGRICULTURE AND ECOSYSTEM MANAGEMENT GROUP (AGES) × THANAL LANDSCAPES
+        </p>
         <h1 id="hero-heading" className="hero-stage-title">
-          CANOPY
+          GARDENS
           <br />
           <span className="hero-stage-tagline">
-            <span className="hero-stage-tagline-protect">TO PROTECT</span>
+            <span className="hero-stage-tagline-protect">THAT FEEL</span>
             <br />
-            <span className="hero-stage-tagline-highlight">THE NATURE</span>
+            <span className="hero-stage-tagline-highlight">LIKE YOURS</span>
           </span>
         </h1>
         <div className="hero-stage-bottom">
           <div>
             <p className="hero-stage-description">
-              Thoughtful landscapes, rooted in Kerala.
-              <br className="hidden sm:block" /> Made for the way you live.
+              We’re Thanal and AGES. Together, we plan and deliver outdoor
+              spaces shaped by Kerala’s weather, land and everyday life.
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
               <button

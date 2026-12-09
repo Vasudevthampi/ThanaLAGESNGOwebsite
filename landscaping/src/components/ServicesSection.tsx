@@ -13,93 +13,93 @@ import {
 const services = [
   {
     index: '01',
-    title: 'Landscape Architecture & Masterplanning',
+    title: 'Garden planning',
     icon: Compass,
-    tag: 'Design & Spatial Planning',
+    tag: 'Start with the site',
     description:
-      'Comprehensive 3D topographical site modeling, micro-climate orientation analysis, solar trajectory study, and sensory zoning for private residences and estates.',
+      'We look at the slope, soil, sun and how you want to use the space before suggesting a layout.',
     deliverables: [
-      'Detailed 3D Masterplan & Cadastre',
-      'Sun & Wind Microclimate Simulation',
-      'Comprehensive Horticultural Planting Palette',
-      'Material Specifications & Civil BOQ',
+      'A site visit and conversation about your needs',
+      'A practical layout for planting and access',
+      'Plant and material suggestions',
+      'An estimate based on the agreed scope',
     ],
-    timeline: '2–3 Weeks Design Phase',
+    timeline: 'Timing agreed after the first discussion',
   },
   {
     index: '02',
-    title: 'Precision Natural Stone Hardscaping',
+    title: 'Paths, steps & walls',
     icon: Hammer,
-    tag: 'Civil Craftsmanship',
+    tag: 'Built for everyday use',
     description:
-      'Artisanal hand-chiseled Malabar granite steps, dry-stack boulder retaining walls, permeable gravel pathways, and architectural limestone terraces crafted to weather gracefully.',
+      'Paths and level changes should feel natural to walk through and suit the ground they sit on.',
     deliverables: [
-      'Dry-Stack Stone & Boulder Retaining Walls',
-      'Permeable Flagstone Stepping Pathways',
-      'Sunken Granite Fire Lounges & Amphitheaters',
-      'Anti-Slip Honed Limestone Decking',
+      'Path and step layout',
+      'Stone and surface options',
+      'Drainage and edge details',
+      'Work coordinated with the site team',
     ],
-    timeline: 'Executed in Tandem with Civil Works',
+    timeline: 'Timing agreed after the first discussion',
   },
   {
     index: '03',
-    title: 'Water Features & Living Bio-Pools',
+    title: 'Water features',
     icon: Droplets,
-    tag: 'Aquatic Architecture',
+    tag: 'A quieter corner',
     description:
-      'Hand-carved monolithic stone fountains, tranquil reflection rills, bubbling basalt basins, and chemical-free biological swimming ponds filtered by wetland flora.',
+      'From a small basin to a garden pond, we help plan a feature that fits the space and its upkeep.',
     deliverables: [
-      'Submerged Natural Water Rills',
-      'Monolithic Hand-Carved Water Basins',
-      'Quiet Energy-Efficient Circulation Pumps',
-      'Natural Biological Wetland Filtration',
+      'Feature and location options',
+      'Material and planting choices',
+      'Water movement and drainage plan',
+      'Care guidance for the finished feature',
     ],
-    timeline: '3–4 Weeks Construction',
+    timeline: 'Timing agreed after the first discussion',
   },
   {
     index: '04',
-    title: 'Courtyard Lightwells & Micro-Climate Gardens',
+    title: 'Courtyards & small gardens',
     icon: SunMedium,
-    tag: 'Interior-Exterior Harmony',
+    tag: 'Make room for green',
     description:
-      'Transforming central lightwells into lush indoor sanctuaries that naturally drop ambient interior temperatures by 3–5°C while creating private meditative focal points.',
+      'A courtyard can bring light and greenery into the middle of a home. We plan around the space and the light it gets.',
     deliverables: [
-      'Micro-Misting & Passive Evaporative Cooling',
-      'Shade-Tolerant Native Understory Flora',
-      'Acoustic Sound Dampening Basalt Buffers',
-      'Internal Automated Sub-Soil Drainage',
+      'Planting plan for sun or shade',
+      'Pots, paths and seating ideas',
+      'Watering and drainage considerations',
+      'A phased plan where needed',
     ],
-    timeline: '2–3 Weeks Installation',
+    timeline: 'Timing agreed after the first discussion',
   },
   {
     index: '05',
-    title: 'Terrace & Rooftop Living Sanctuaries',
+    title: 'Terraces & rooftops',
     icon: Layers,
-    tag: 'Structural Greenery',
+    tag: 'Plan before planting',
     description:
-      'Engineered lightweight growing media, thermal insulation barriers, powder-coated steel planter systems, and wind-tolerant tropical plantings for luxury apartments and sky villas.',
+      'Rooftop gardens need a little extra planning. We consider exposure, access, drainage and the building’s requirements.',
     deliverables: [
-      'Engineered Ultra-Lightweight Soil Matrix',
-      'High-Spec Multi-Layer Waterproofing Membrane',
-      'Architectural Timber or Steel Shade Pergolas',
-      'Automated Wind-Resistant Fertigation',
+      'A layout that works with roof access',
+      'Planter and planting suggestions',
+      'Drainage and watering considerations',
+      'Coordination with the building team',
     ],
-    timeline: '3–5 Weeks Installation',
+    timeline: 'Timing agreed after the first discussion',
   },
   {
     index: '06',
-    title: 'Sustainable Horticultural Care & Irrigation',
+    title: 'Planting & garden care',
     icon: Sprout,
-    tag: 'Long-term Stewardship',
+    tag: 'Keep it growing',
     description:
-      'Automated weather-adaptive drip irrigation networks paired with dedicated quarterly botanical audits, organic fertilization, and seasonal pruning schedules.',
+      'The right plants and a workable watering plan make a garden easier to look after as it grows.',
     deliverables: [
-      'Smart IoT Rain-Sensing Controllers',
-      'Root-Zone Drip Emitter Networks',
-      'Quarterly Horticultural Health Audits',
-      '3-Year Plant Replacement Warranty',
+      'Plant choices suited to the site',
+      'Watering and irrigation options',
+      'Seasonal maintenance suggestions',
+      'Follow-up support by arrangement',
     ],
-    timeline: 'Included 12 Months Complimentary',
+    timeline: 'Timing agreed after the first discussion',
   },
 ];
 
@@ -116,18 +116,18 @@ export const ServicesSection: React.FC = () => {
         <div className="services-heading">
           <div>
             <p className="section-eyebrow">
-              <span>Disciplines &amp; Craft</span>
+              <span>What we can work on together</span>
               <span aria-hidden="true">·</span>
-              <span>End-to-End Execution</span>
+              <span>Homes, farms &amp; shared spaces</span>
             </p>
             <h2 id="services-heading">
-              Disciplined Landscape Architecture &amp; Living Craft
+              From a first idea to work on site
             </h2>
           </div>
           <p>
-            From initial topographical grading and civil stone masonry to
-            specimen sourcing and smart irrigation, Thanal oversees every stage
-            with meticulous architectural oversight.
+            AGES helps with outreach and project coordination. Thanal brings
+            landscape planning and site delivery. We agree on the scope and
+            who is doing what before work begins.
           </p>
         </div>
 
@@ -158,8 +158,8 @@ export const ServicesSection: React.FC = () => {
                 >
                   <span>
                     {isExpanded
-                      ? 'Hide Specifications & Deliverables'
-                      : 'View Specifications & Deliverables'}
+                      ? 'Show less'
+                      : 'What this can include'}
                   </span>
                   <ArrowUpRight
                     className={`h-4 w-4 transition-transform ${
@@ -174,7 +174,7 @@ export const ServicesSection: React.FC = () => {
                   className="service-deliverables"
                   hidden={!isExpanded}
                 >
-                  <p>Key Deliverables</p>
+                  <p>Possible next steps</p>
                   <ul>
                     {service.deliverables.map((item) => (
                       <li key={item}>
@@ -184,7 +184,7 @@ export const ServicesSection: React.FC = () => {
                     ))}
                   </ul>
                   <p className="service-timeline">
-                    Typical Timeline: {service.timeline}
+                    {service.timeline}
                   </p>
                 </div>
               </article>

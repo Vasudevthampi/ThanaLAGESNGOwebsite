@@ -7,12 +7,12 @@ interface MinimalFooterProps {
 }
 
 const disciplines = [
-  'Landscape Masterplanning',
-  'Stone Hardscaping & Walls',
-  'Reflecting Rills & Water',
-  'Courtyard Microclimates',
-  'Sky Terraces & Louvers',
-  'Native Horticulture',
+  'Garden planning',
+  'Paths, steps & walls',
+  'Courtyards & terraces',
+  'Water features',
+  'Planting',
+  'Irrigation & garden care',
 ];
 
 const exploreLinks = [
@@ -20,7 +20,7 @@ const exploreLinks = [
   { href: '#gallery', label: 'Project Gallery' },
   { href: '#clients', label: 'Clients' },
   { href: '#transformation', label: 'Site Transformations' },
-  { href: '#philosophy', label: 'The Thanal Ethos' },
+  { href: '#philosophy', label: 'Our approach' },
   { href: '#testimonials', label: 'Testimonials' },
   { href: '#studio', label: 'Garden Planner' },
   { href: '#inquire', label: 'Book Consultation' },
@@ -36,26 +36,30 @@ export const MinimalFooter: React.FC<MinimalFooterProps> = ({ customLogoUrl }) =
       <div className="footer-shell">
         <div className="footer-main">
           <div className="footer-brand">
-            <BrandLogo
-              customLogoUrl={customLogoUrl}
-              emblemUrl="/images/thanal-nav-logo.png"
-              size="lg"
-              light
-              showSubtitle={false}
-              showTagline={false}
-            />
+            <div className="footer-consortium-lockup" aria-label="Thanal and AGES">
+              <BrandLogo
+                customLogoUrl={customLogoUrl}
+                emblemUrl="/images/thanal-nav-logo.png"
+                size="lg"
+                light
+                showSubtitle={false}
+                showTagline={false}
+              />
+              <span aria-hidden="true">×</span>
+              <img src="/images/ages-logo.svg" alt="AGES" loading="lazy" />
+            </div>
             <p className="footer-tagline">
-              &ldquo;A canopy to protect the nature.&rdquo;
+              Thanal Landscapes × Agriculture and Ecosystem Management Group
+              (AGES)
             </p>
             <p className="footer-description">
-              Thanal creates bespoke landscape architecture, serene courtyard
-              lightwells, and sustainable outdoor environments rooted in
-              microclimate cooling and enduring granite craftsmanship.
+              AGES supports outreach and project coordination. Thanal brings
+              landscape planning and site delivery. We work together on
+              gardens, agricultural projects and shared spaces.
             </p>
             <p className="footer-credentials">
-              Registered Society T.889/03 · (A VHSS Passed Outs Venture).
-              Pioneers in sustainable landscaping, Mexican carpet lawns,
-              natural stone pathways, and courtyard micro-gardening.
+              Thanal Landscapes is a registered society (T.889/03). The
+              consortium works through agreed, project-specific collaboration.
             </p>
           </div>
 
@@ -86,7 +90,7 @@ export const MinimalFooter: React.FC<MinimalFooterProps> = ({ customLogoUrl }) =
             <div className="footer-address">
               <MapPin className="h-4 w-4" aria-hidden="true" />
               <p>
-                Thanal Landscapes
+                Thanal Landscapes · Registered office
                 <br />
                 Anra 22, Kaimanam P.O.
                 <br />
@@ -113,12 +117,11 @@ export const MinimalFooter: React.FC<MinimalFooterProps> = ({ customLogoUrl }) =
           <div>
             <p>
               © {new Date().getFullYear()} Thanal Landscapes (Registered
-              Society T.889/03). All rights reserved. All architectural
-              copyrights reserved.
+              Society T.889/03)
             </p>
             <p>
-              License: Architectural Proprietary · Zero-Pesticide Ecological
-              Commitment
+              Working with Agriculture and Ecosystem Management Group (AGES)
+              through a contractual consortium collaboration.
             </p>
           </div>
 

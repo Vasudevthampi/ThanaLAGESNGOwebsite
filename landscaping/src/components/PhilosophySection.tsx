@@ -1,34 +1,34 @@
 import React from 'react';
-import { Droplet, Sun, Trees, Wind } from 'lucide-react';
+import { Droplet, Sprout, Sun, Trees } from 'lucide-react';
 
 const ecologicalPillars = [
   {
     number: '01',
-    title: 'Solar Orientation',
+    title: 'Sun & shade',
     icon: Sun,
     description:
-      'We position multi-tiered canopies to block intense afternoon thermal radiation while welcoming gentle morning illumination.',
+      'We note where the sun falls through the day and choose planting that suits those conditions.',
   },
   {
     number: '02',
-    title: 'Wind Corridors',
-    icon: Wind,
+    title: 'Rain & drainage',
+    icon: Droplet,
     description:
-      'Strategic planting funnels prevailing breezes through open courtyards and residential verandas to establish natural cross-ventilation.',
+      'Kerala rain needs somewhere to go. We look at the slope, runoff and drainage before placing paths or plants.',
   },
   {
     number: '03',
-    title: 'Rainwater Recharging',
-    icon: Droplet,
+    title: 'Soil & existing trees',
+    icon: Trees,
     description:
-      'Zero rainwater runoff leaves our sites. Permeable hardscaping and bioswales replenish underground aquifers during monsoon rains.',
+      'We work with the ground and trees already there wherever the project allows.',
   },
   {
     number: '04',
-    title: 'Native Biodiversity',
-    icon: Trees,
+    title: 'Plant choices',
+    icon: Sprout,
     description:
-      'By selecting 100% native and climate-adapted flora, our gardens require 70% less water while welcoming songbirds, butterflies, and pollinators.',
+      'The best planting is the planting that fits the place and the time you can give it.',
   },
 ];
 
@@ -41,39 +41,35 @@ export const PhilosophySection: React.FC = () => (
     <div className="section-shell philosophy-layout">
       <div className="philosophy-copy">
         <p className="section-eyebrow">
-          <span>The Thanal Ethos</span>
+          <span>How we approach a site</span>
           <span aria-hidden="true">·</span>
-          <span>Ecological Architecture</span>
+          <span>AGES &amp; Thanal</span>
         </p>
         <h2 id="philosophy-heading">
-          &ldquo;തണൽ&rdquo; (Thanal) is Not Merely Shade. It is Sanctuary.
+          Start with the place, not a template.
         </h2>
         <div className="philosophy-prose">
           <p>
-            In our native landscape tradition, <em>Thanal</em> represents the
-            relief of stepping beneath a grand banyan or mango canopy on a
-            sweltering afternoon. It is where micro-climates cool the earth,
-            where breezes channel naturally through stone, and where living
-            architecture protects human well-being.
+            Before suggesting a layout, we ask how you want to use the space.
+            Then we look at the soil, slope, shade, water and plants already
+            growing there. A good plan should fit the site and the people who
+            live or work around it.
           </p>
           <p>
-            Modern properties too often trade living earth for sterile pavers,
-            exacerbating ambient heat. At Thanal Landscapes, we reverse this
-            imbalance. Every landscape we design is an ecological heat-sink,
-            engineered to drop ambient temperatures around your residence by
-            3°C to 5°C through deep root-zone shade, living water evaporation,
-            and porous granite grading.
+            AGES and Thanal bring different experience to that conversation.
+            We agree on the work together, keep the plan practical, and make
+            choices with future care in mind.
           </p>
         </div>
 
         <div className="philosophy-commitments">
           <div>
-            <strong>Microclimate Mitigation</strong>
-            <span>Natural passive cooling without energy costs</span>
+            <strong>Work with the weather</strong>
+            <span>Plan for sun, shade and monsoon rain</span>
           </div>
           <div>
-            <strong>Enduring Stone Masonry</strong>
-            <span>Locally quarried granite that matures over decades</span>
+            <strong>Keep maintenance in mind</strong>
+            <span>Choose materials and plants you can look after</span>
           </div>
         </div>
       </div>

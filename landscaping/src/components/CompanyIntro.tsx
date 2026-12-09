@@ -2,24 +2,24 @@ import React from 'react';
 
 const companyMetrics = [
   {
-    value: '240+',
-    title: 'Completed Landscapes',
-    detail: 'Villas, courtyards & estates',
+    value: 'AGES',
+    title: 'Community & project outreach',
+    detail: 'Connecting people, organisations and ideas',
   },
   {
-    value: '15 Years',
-    title: 'Architectural Practice',
-    detail: 'Founded on enduring stone craft',
+    value: 'Thanal',
+    title: 'Landscape planning & delivery',
+    detail: 'Turning site plans into working outdoor spaces',
   },
   {
-    value: '100%',
-    title: 'Acclimatized Native Flora',
-    detail: 'Zero invasive ornamental species',
+    value: 'Homes',
+    title: 'Gardens & courtyards',
+    detail: 'Places to gather, rest and spend time outside',
   },
   {
-    value: '3 Years',
-    title: 'Plant Growth Guarantee',
-    detail: 'Complimentary quarterly audits',
+    value: 'Shared',
+    title: 'Agriculture & environment',
+    detail: 'Projects shaped around local needs and conditions',
   },
 ];
 
@@ -32,22 +32,24 @@ export const CompanyIntro: React.FC = () => (
     <div className="company-intro-inner">
       <div className="company-intro-copy">
         <p className="company-intro-eyebrow">
-          Architectural Landscaping Studio
+          Thanal Landscapes &amp; AGES
           <span aria-hidden="true">/</span>
-          South India &amp; Tropical Living
+          Working together across Kerala
         </p>
         <h2 id="company-intro-heading">
-          Where Architecture Meets Nature&apos;s Sanctuary.
+          Different strengths. Shared work on the ground.
         </h2>
         <p className="company-intro-description">
-          Thanal creates bespoke outdoor environments, serene courtyard
-          lightwells, and sustainable estate gardens that bring enduring
-          tranquility, micro-climate cooling, and architectural harmony to
-          modern living.
+          The Agriculture and Ecosystem Management Group (AGES) brings
+          community outreach and project coordination. Thanal brings landscape
+          planning and delivery. We work together on gardens, agricultural
+          projects and greener public spaces, starting with what each place
+          needs.
         </p>
         <p className="company-intro-meaning">
-          <span>&ldquo;തണൽ&rdquo; (Thanal)</span>
-          The protective shade and living canopy that shelters life.
+          <span>One consortium, two teams</span>
+          Responsibilities are agreed for each project, from first conversation
+          to on-site work.
         </p>
       </div>
 

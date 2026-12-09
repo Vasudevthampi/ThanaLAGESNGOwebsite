@@ -11,11 +11,10 @@ import {
   CheckCircle2,
   CircleHelp,
   Flower2,
-  Pause,
-  Play,
   Minus,
   Package,
   Plus,
+  Search,
   ShoppingCart,
   Sprout,
   Trash2,
@@ -43,6 +42,11 @@ type RazorpayPaymentResponse = {
 const categoryIcons = {
   pots: Flower2,
   grass: Sprout,
+};
+
+const categoryDescriptions = {
+  pots: 'Planters for patios, balconies and garden corners.',
+  grass: 'Lawn grasses for different kinds of outdoor spaces.',
 };
 
 const referencePrice = (pricePaise: number) =>
@@ -80,13 +84,10 @@ function loadRazorpayCheckout(): Promise<void> {
 
 export const ProductsPage: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState<StoreCategory>('all');
+  const [searchQuery, setSearchQuery] = useState('');
   const [cart, setCart] = useState<CartLine[]>([]);
   const [activeDialog, setActiveDialog] = useState<'cart' | 'checkout' | null>(null);
   const [cartNotice, setCartNotice] = useState('');
-  const [isCarouselPaused, setIsCarouselPaused] = useState(false);
-  const [isCarouselInView, setIsCarouselInView] = useState(false);
-  const [isMarqueeFocused, setIsMarqueeFocused] = useState(false);
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   const [checkoutError, setCheckoutError] = useState('');
   const [paymentMessage, setPaymentMessage] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -101,7 +102,6 @@ export const ProductsPage: React.FC = () => {
     address: '',
   });
   const dialogRef = useRef<HTMLElement>(null);
-  const productsMarqueeRef = useRef<HTMLDivElement>(null);
 
   const visibleProducts = useMemo(
     () =>
@@ -110,6 +110,15 @@ export const ProductsPage: React.FC = () => {
         : storeProducts.filter((product) => product.categoryId === activeCategory),
     [activeCategory]
   );
+  const filteredProducts = useMemo(() => {
+    const query = searchQuery.trim().toLocaleLowerCase();
+    if (!query) return visibleProducts;
+    return visibleProducts.filter((product) =>
+      `${product.name} ${product.categoryLabel} ${product.description}`
+        .toLocaleLowerCase()
+        .includes(query)
+    );
+  }, [searchQuery, visibleProducts]);
   const cartDetails = useMemo(
     () =>
       cart.flatMap((line) => {
@@ -132,10 +141,10 @@ export const ProductsPage: React.FC = () => {
     );
     const previousDescription = description?.content;
 
-    document.title = 'Garden Products & Materials | Thanal Landscapes';
+    document.title = 'Garden Products | Thanal & AGES Consortium';
     if (description) {
       description.content =
-        'Browse sample pots, planters and lawn grass products from Thanal Landscapes. Sample prices are for reference only.';
+        'Browse sample pots and lawn products from the AGES and Thanal Consortium. Listings and prices are for reference only.';
     }
 
     void fetchJson<PaymentStatus>('/api/payments/status', { cache: 'no-store' })
@@ -159,26 +168,6 @@ export const ProductsPage: React.FC = () => {
         description.content = previousDescription;
       }
     };
-  }, []);
-
-  useEffect(() => {
-    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const updatePreference = () => setPrefersReducedMotion(preference.matches);
-    updatePreference();
-    preference.addEventListener('change', updatePreference);
-    return () => preference.removeEventListener('change', updatePreference);
-  }, []);
-
-  useEffect(() => {
-    const marquee = productsMarqueeRef.current;
-    if (!marquee) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => setIsCarouselInView(entry.isIntersecting),
-      { threshold: 0.1 }
-    );
-    observer.observe(marquee);
-    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -326,16 +315,18 @@ export const ProductsPage: React.FC = () => {
     }
   };
 
-  const renderProductCard = (product: StoreProduct, isDuplicate = false) => {
+  const selectCategory = (category: StoreCategory) => {
+    setActiveCategory(category);
+    setSearchQuery('');
+    document.getElementById('products-list')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const renderProductCard = (product: StoreProduct) => {
     const Icon = categoryIcons[product.categoryId];
     return (
-      <article
-        className="product-card"
-        key={`${isDuplicate ? 'duplicate-' : ''}${product.id}`}
-        aria-hidden={isDuplicate || undefined}
-      >
+      <article className="product-card" key={product.id}>
         <div className="product-card-image">
-          <img src={product.image} alt="" loading={isDuplicate ? 'eager' : 'lazy'} />
+          <img src={product.image} alt="" loading="lazy" />
           <span className="product-card-icon">
             <Icon className="h-5 w-5" aria-hidden="true" />
           </span>
@@ -354,7 +345,6 @@ export const ProductsPage: React.FC = () => {
             type="button"
             className="product-add-button"
             onClick={() => addToCart(product)}
-            tabIndex={isDuplicate ? -1 : undefined}
           >
             <ShoppingCart className="h-4 w-4" aria-hidden="true" />
             Add to cart
@@ -370,8 +360,9 @@ export const ProductsPage: React.FC = () => {
         <div className="products-header-inner">
           <a className="products-back-link" href="/">
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            <span>Back to Thanal</span>
+            <span>Back to home</span>
           </a>
+          <span className="products-header-wordmark">AGES × Thanal Consortium</span>
           <div className="products-header-actions">
             <a className="products-header-contact" href="/contact">
               Plan a project
@@ -393,36 +384,89 @@ export const ProductsPage: React.FC = () => {
 
       <main>
         <section className="products-intro" aria-labelledby="products-title">
-          <p className="products-eyebrow">Materials for meaningful outdoor spaces</p>
-          <h1 id="products-title">Pots, plants and grass for your garden.</h1>
+          <p className="products-eyebrow">Garden supplies · Kerala</p>
+          <h1 id="products-title">Find something for your garden.</h1>
           <p className="products-lead">
-            Find a starting point for your outdoor space. Browse our sample
-            collection and ask Thanal about current options and availability.
+            Browse pots and grass from the AGES and Thanal Consortium. These
+            listings are a starting point; ask us about current stock, delivery
+            and what will work for your space.
           </p>
           <a className="products-primary-link" href="#product-categories">
-            Explore categories
+            Browse categories
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </a>
         </section>
 
         <section
           id="product-categories"
+          className="products-category-section"
+          aria-labelledby="products-category-title"
+        >
+          <div className="products-section-heading">
+            <div>
+              <p className="products-eyebrow">Shop by category</p>
+              <h2 id="products-category-title">What are you looking for?</h2>
+            </div>
+            <p>Choose a category to see the sample items we currently list.</p>
+          </div>
+          <div className="products-category-grid">
+            {storeCategories
+              .filter((category) => category.id !== 'all')
+              .map((category) => {
+                const categoryProducts = storeProducts.filter(
+                  (product) => product.categoryId === category.id
+                );
+                const firstProduct = categoryProducts[0];
+                if (!firstProduct) return null;
+                const Icon = categoryIcons[firstProduct.categoryId];
+
+                return (
+                  <button
+                    className="products-category-card"
+                    key={category.id}
+                    type="button"
+                    onClick={() => selectCategory(category.id)}
+                  >
+                    <span className="products-category-image">
+                      <img src={firstProduct.image} alt="" loading="lazy" />
+                      <span>
+                        <Icon className="h-5 w-5" aria-hidden="true" />
+                      </span>
+                    </span>
+                    <span className="products-category-copy">
+                      <strong>{category.label}</strong>
+                      <span>{categoryDescriptions[firstProduct.categoryId]}</span>
+                      <span className="products-category-count">
+                        {categoryProducts.length} sample items
+                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                      </span>
+                    </span>
+                  </button>
+                );
+              })}
+          </div>
+        </section>
+
+        <section
+          id="products-list"
           className="products-catalog"
           aria-labelledby="products-catalog-title"
         >
           <div className="products-section-heading">
             <div>
-              <p className="products-eyebrow">Browse our range</p>
-              <h2 id="products-catalog-title">Garden products</h2>
+              <p className="products-eyebrow">Our catalogue</p>
+              <h2 id="products-catalog-title">Products</h2>
             </div>
-            <button
-              type="button"
-              className="products-cart-inline"
-              onClick={() => setActiveDialog('cart')}
-            >
-              <ShoppingCart className="h-4 w-4" aria-hidden="true" />
-              View cart ({cartCount})
-            </button>
+            <label className="products-search">
+              <Search className="h-4 w-4" aria-hidden="true" />
+              <span className="sr-only">Search products</span>
+              <input
+                type="search"
+                value={searchQuery}
+                onChange={(event) => setSearchQuery(event.target.value)}
+                placeholder="Search pots or grass"
+              />
+            </label>
           </div>
 
           <div className="products-category-tabs" aria-label="Product categories">
@@ -444,7 +488,7 @@ export const ProductsPage: React.FC = () => {
               <CircleHelp className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>
                 These are sample products and reference prices only. Availability,
-                delivery and final pricing must be confirmed by Thanal.
+                delivery and final pricing must be confirmed with our team.
               </span>
             </p>
           )}
@@ -453,57 +497,19 @@ export const ProductsPage: React.FC = () => {
             {cartNotice}
           </p>
 
-          <div className="products-marquee-shell">
-            <div
-              className="products-marquee-controls"
-              role="group"
-              aria-label="Product movement controls"
-            >
-              <p>
-                {prefersReducedMotion
-                  ? 'Automatic movement is paused by your motion preference.'
-                  : 'Products glide continuously. Hover or focus to pause.'}
-              </p>
-              <button
-                type="button"
-                onClick={() => setIsCarouselPaused((paused) => !paused)}
-                aria-label={isCarouselPaused ? 'Resume product movement' : 'Pause product movement'}
-                aria-pressed={isCarouselPaused}
-              >
-                {isCarouselPaused ? (
-                  <Play className="h-4 w-4" aria-hidden="true" />
-                ) : (
-                  <Pause className="h-4 w-4" aria-hidden="true" />
-                )}
-              </button>
+          <p className="products-results-count" aria-live="polite">
+            {filteredProducts.length} {filteredProducts.length === 1 ? 'item' : 'items'}
+            {searchQuery.trim() ? ` matching “${searchQuery.trim()}”` : ''}
+          </p>
+          {filteredProducts.length > 0 ? (
+            <div className="products-grid">
+              {filteredProducts.map((product) => renderProductCard(product))}
             </div>
-            <div
-              className="products-marquee-viewport"
-              ref={productsMarqueeRef}
-              role="region"
-              aria-label="Garden products"
-              tabIndex={0}
-              onTouchStart={() => setIsCarouselPaused(true)}
-              onFocusCapture={() => setIsMarqueeFocused(true)}
-              onBlurCapture={(event) => {
-                const nextTarget = event.relatedTarget;
-                if (!(nextTarget instanceof Node) || !event.currentTarget.contains(nextTarget)) {
-                  setIsMarqueeFocused(false);
-                }
-              }}
-            >
-              <div
-                className={`products-marquee-track${isCarouselInView && !isCarouselPaused && !prefersReducedMotion ? ' is-running' : ''}${isMarqueeFocused ? ' is-focused' : ''}`}
-              >
-                <div className="products-marquee-group">
-                  {visibleProducts.map((product) => renderProductCard(product))}
-                </div>
-                <div className="products-marquee-group" aria-hidden="true">
-                  {visibleProducts.map((product) => renderProductCard(product, true))}
-                </div>
-              </div>
-            </div>
-          </div>
+          ) : (
+            <p className="products-empty-state">
+              No matching products. Try a different search or category.
+            </p>
+          )}
           {hasReferencePrices && (
             <p className="products-note">
               *Sample prices are illustrative only and cannot be used to place a
@@ -516,15 +522,15 @@ export const ProductsPage: React.FC = () => {
         <section className="products-contact">
           <div>
             <p className="products-eyebrow">Need help choosing?</p>
-            <h2>Let’s find the right fit for your space.</h2>
+            <h2>Not sure what will suit your space?</h2>
             <p>
-              Tell us about your garden and our team can help you choose
-              materials and products that work beautifully together.
+              Send us a photo or tell us a little about the site. The team can
+              help you check options and availability.
             </p>
           </div>
           <a
             className="products-contact-link"
-            href="https://wa.me/919446394165?text=Hello%20Thanal%20Landscapes%2C%20I%20would%20like%20help%20choosing%20garden%20products%20and%20materials."
+            href="https://wa.me/919446394165?text=Hello%2C%20I%20found%20the%20AGES%20and%20Thanal%20Consortium%20website%20and%20would%20like%20to%20ask%20about%20garden%20products."
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -534,8 +540,8 @@ export const ProductsPage: React.FC = () => {
         </section>
       </main>
       <footer className="products-footer">
-        <span>© {new Date().getFullYear()} Thanal Landscapes</span>
-        <a href="/">Return to thanaltvm.com</a>
+        <span>© {new Date().getFullYear()} Thanal Landscapes · In collaboration with AGES</span>
+        <a href="/">Visit the consortium home</a>
       </footer>
 
       {activeDialog && (
@@ -736,9 +742,9 @@ export const ProductsPage: React.FC = () => {
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </button>
                 <p className="store-security-note">
-                  Card and UPI details are entered only in Razorpay Checkout. Thanal does not
-                  receive or store your payment credentials. Delivery details are shared with
-                  Razorpay for order records.
+                  Razorpay handles your payment information during checkout. This site does not
+                  store card or UPI details. Your contact and delivery details are used to
+                  process the order.
                 </p>
               </form>
             )}

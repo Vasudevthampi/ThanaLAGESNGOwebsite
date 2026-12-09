@@ -38,10 +38,10 @@ export const PartnershipPage: React.FC = () => {
     );
     const previousDescription = description?.content;
 
-    document.title = 'Partnership | Thanal Landscapes and AGES';
+    document.title = 'Consortium | Thanal Landscapes and AGES';
     if (description) {
       description.content =
-        'Learn about the collaboration between Thanal Landscapes and Agriculture and Ecosystem Management Group (AGES).';
+        'Learn how Thanal Landscapes and the Agriculture and Ecosystem Management Group (AGES) work together on landscape, agriculture and environmental projects.';
     }
 
     return () => {
@@ -58,7 +58,7 @@ export const PartnershipPage: React.FC = () => {
         <div className="partnership-header-inner">
           <a className="partnership-back-link" href="/">
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            <span>Back to Thanal</span>
+            <span>Back to home</span>
           </a>
           <a
             className="partnership-ages-link"
@@ -74,7 +74,7 @@ export const PartnershipPage: React.FC = () => {
 
       <main>
         <section className="partnership-intro" aria-labelledby="partnership-title">
-          <div className="partnership-logos" aria-label="AGES and Thanal">
+          <div className="partnership-logos" aria-label="AGES and Thanal Consortium">
             <div className="partnership-logo-card partnership-logo-ages">
               <img
                 src="/images/ages-logo.svg"
@@ -89,17 +89,17 @@ export const PartnershipPage: React.FC = () => {
             </div>
           </div>
 
-          <p className="partnership-eyebrow">Consortium collaboration</p>
-          <h1 id="partnership-title">Growing better places, together.</h1>
+          <p className="partnership-eyebrow">The AGES &amp; Thanal Consortium</p>
+          <h1 id="partnership-title">Two teams working on shared projects.</h1>
           <p className="partnership-lead">
-            AGES and Thanal bring complementary strengths to shared work in
-            landscaping, agriculture and allied environmental activities.
-            AGES contributes its organizational network and marketing
-            capabilities; Thanal brings technical expertise and implementation
-            capabilities.
+            The Agriculture and Ecosystem Management Group (AGES) and Thanal
+            Landscapes bring different strengths to the same table. AGES
+            supports outreach and project coordination; Thanal leads landscape
+            planning and site delivery. The scope and responsibilities are
+            agreed for each project.
           </p>
           <a className="partnership-contact-link" href="/estimate">
-            Talk to Thanal
+            Talk to our team
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </a>
         </section>
@@ -107,7 +107,7 @@ export const PartnershipPage: React.FC = () => {
         <section className="partnership-areas" aria-labelledby="partnership-areas-title">
           <div className="partnership-section-heading">
             <p className="partnership-eyebrow">Shared focus</p>
-            <h2 id="partnership-areas-title">Areas of collaboration</h2>
+            <h2 id="partnership-areas-title">Work we can take on together</h2>
           </div>
           <ul className="partnership-area-list">
             {collaborationAreas.map((area) => (
@@ -119,12 +119,12 @@ export const PartnershipPage: React.FC = () => {
         <section className="partnership-roles" aria-labelledby="partnership-roles-title">
           <div className="partnership-section-heading">
             <p className="partnership-eyebrow">Working together</p>
-            <h2 id="partnership-roles-title">Complementary expertise</h2>
+            <h2 id="partnership-roles-title">Who brings what</h2>
           </div>
           <div className="partnership-role-grid">
             <article className="partnership-role">
               <p className="partnership-role-label">AGES</p>
-              <h3>Network, outreach and development</h3>
+              <h3>Outreach &amp; project coordination</h3>
               <ul>
                 {agesResponsibilities.map((responsibility) => (
                   <li key={responsibility}>{responsibility}</li>
@@ -132,8 +132,8 @@ export const PartnershipPage: React.FC = () => {
               </ul>
             </article>
             <article className="partnership-role">
-              <p className="partnership-role-label">THANAL</p>
-              <h3>Technical planning and implementation</h3>
+              <p className="partnership-role-label">THANAL LANDSCAPES</p>
+              <h3>Landscape planning &amp; delivery</h3>
               <ul>
                 {thanalResponsibilities.map((responsibility) => (
                   <li key={responsibility}>{responsibility}</li>
@@ -144,9 +144,8 @@ export const PartnershipPage: React.FC = () => {
         </section>
 
         <aside className="partnership-legal-note">
-          The agreement describes this relationship as a contractual
-          collaboration; it does not create a separate legal partnership or
-          joint-venture entity.
+          The consortium works through a contractual collaboration. It does
+          not create a separate legal partnership or joint-venture entity.
         </aside>
       </main>
     </div>

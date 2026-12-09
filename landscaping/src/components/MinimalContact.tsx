@@ -120,8 +120,8 @@ export const MinimalContact: React.FC<MinimalContactProps> = ({ initialNotes = '
   };
 
   const whatsappMessage = notes.trim()
-    ? `Hello Thanal Landscapes!\n\n${notes.trim()}`
-    : 'Hello Thanal Landscapes, I would like to discuss a landscaping project.';
+    ? `Hello, I found the AGES and Thanal Consortium website.\n\n${notes.trim()}`
+    : 'Hello, I found the AGES and Thanal Consortium website and would like to discuss a project.';
   const whatsappUrl = `https://wa.me/919446394165?text=${encodeURIComponent(whatsappMessage)}`;
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -130,7 +130,7 @@ export const MinimalContact: React.FC<MinimalContactProps> = ({ initialNotes = '
 
     // Compose WhatsApp message directly to official number +91 9446394165
     const msg = encodeURIComponent(
-      `Hello Thanal Landscapes!\nMy name is ${name}.\nEmail: ${email}\nContact Phone: ${phone}\nDistrict/Location: ${district}, Kerala\nProperty Category: ${propertyTypeOptions.find((option) => option.value === propertyType)?.label}\nExpected Timeline: ${timelineOptions.find((option) => option.value === timeline)?.label}\nInquiry Notes: ${notes || 'I would like to schedule a site consultation for our landscape and garden.'}`
+      `Hello, I found the AGES and Thanal Consortium website.\nMy name is ${name}.\nEmail: ${email}\nPhone: ${phone}\nLocation: ${district}, Kerala\nProject type: ${propertyTypeOptions.find((option) => option.value === propertyType)?.label}\nTiming: ${timelineOptions.find((option) => option.value === timeline)?.label}\nNotes: ${notes || 'I would like to talk about a landscape or garden project.'}`
     );
 
     // Open WhatsApp
@@ -149,10 +149,10 @@ export const MinimalContact: React.FC<MinimalContactProps> = ({ initialNotes = '
             <span>Landscape consultation · Kerala</span>
           </div>
           <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#142318] dark:text-stone-100">
-            Consult With Thanal Landscapes
+            Tell us what you have in mind
           </h2>
-          <p className="text-sm text-stone-600 dark:text-stone-400 mt-2 font-serif italic">
-            &ldquo;A canopy to protect the nature.&rdquo; · (A VHSS Passed Outs Venture)
+          <p className="text-sm text-stone-600 dark:text-stone-400 mt-2">
+            AGES helps coordinate the conversation; Thanal can advise on the landscape work.
           </p>
         </div>
 
@@ -161,15 +161,15 @@ export const MinimalContact: React.FC<MinimalContactProps> = ({ initialNotes = '
             
             <div className="office-panel lg:col-span-5 space-y-6 rounded-2xl p-6 sm:p-7">
               <div>
-                <p className="office-eyebrow text-[10px] font-bold uppercase tracking-[0.18em]">Thanal Landscapes · Kerala</p>
+                <p className="office-eyebrow text-[10px] font-bold uppercase tracking-[0.18em]">AGES &amp; Thanal · Kerala</p>
                 <h3 className="office-heading mt-2 font-serif text-2xl font-semibold sm:text-3xl">
-                  Head office <span className="office-heading-amp">&amp;</span> operations
+                  Start with a conversation
                 </h3>
                 <p className="office-copy mt-3 text-xs leading-6 sm:text-sm">
-                  From the first site visit to the finishing details, our team works across Kerala to create thoughtful outdoor spaces.
+                  Tell us where the site is and what you hope to change. We’ll help work out a sensible next step.
                 </p>
                 <p className="office-copy mt-3 text-xs leading-6 sm:text-sm">
-                  Every project begins with a 90-minute on-site microclimate appraisal. Our landscape architects assess natural water flows, solar exposure, native soil composition, and existing tree root networks.
+                  AGES supports outreach and project coordination. Thanal handles landscape planning and site delivery.
                 </p>
               </div>
 
@@ -225,17 +225,15 @@ export const MinimalContact: React.FC<MinimalContactProps> = ({ initialNotes = '
               <div className="office-address flex items-start gap-3 border-t pt-5 text-xs">
                 <MapPin className="office-contact-icon mt-0.5 h-4 w-4 shrink-0" />
                 <div>
-                  <div className="font-semibold">Visit our head office</div>
+                  <div className="font-semibold">Registered office</div>
                   <div className="mt-1">Thanal Landscapes · Anra 22, Kaimanam P.O.</div>
                   <div>Thiruvananthapuram, Kerala – 695040</div>
-                  <div className="office-contact-detail mt-2 text-[10px]">Serving all 14 districts across Kerala</div>
+                  <div className="office-contact-detail mt-2 text-[10px]">Contact us to discuss your location.</div>
                 </div>
               </div>
 
               <p className="office-privacy-note">
-                <strong>Confidential Site Audit:</strong> We respect residential
-                privacy. All architectural site visits and cadastral drawings
-                remain strictly confidential.
+                We’ll use the details you share to follow up about this enquiry.
               </p>
               <p className="office-service-areas">
                 Kerala · Karnataka · Tamil Nadu
@@ -249,10 +247,10 @@ export const MinimalContact: React.FC<MinimalContactProps> = ({ initialNotes = '
                     <CheckCircle className="w-7 h-7" />
                   </div>
                   <h3 className="font-serif font-bold text-xl text-stone-900 dark:text-stone-100">
-                    Consultation Request Prepared
+                    Your message is ready
                   </h3>
                   <p className="text-xs sm:text-sm text-stone-600 dark:text-stone-400 max-w-sm mx-auto">
-                    Your details were dispatched to WhatsApp (<span className="font-mono font-semibold">+91 9446394165</span>). If the chat did not open automatically, tap the WhatsApp button on the left or call us directly.
+                    WhatsApp should open with your message addressed to <span className="font-mono font-semibold">+91 9446394165</span>. Review it and press Send to contact us.
                   </p>
                   <button
                     onClick={() => setSubmitted(false)}
@@ -268,10 +266,10 @@ export const MinimalContact: React.FC<MinimalContactProps> = ({ initialNotes = '
                       Tell us about your project
                     </h3>
                     <p className="inquiry-copy mt-2 text-xs leading-5 sm:text-sm">
-                      Share a few details and our team will get in touch to discuss a site visit and estimate.
+                      A few details will help us understand what you’re planning.
                     </p>
                     <p className="inquiry-copy mt-2 text-xs leading-5 sm:text-sm">
-                      Please provide your property location and goals so our team can prepare initial topographical notes before calling.
+                      We’ll follow up to discuss the site, timing and what might be involved.
                     </p>
                   </div>
 
