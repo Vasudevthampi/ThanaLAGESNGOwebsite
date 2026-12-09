@@ -1,6 +1,5 @@
 import React, {
   FormEvent,
-  useCallback,
   useEffect,
   useMemo,
   useRef,
@@ -8,7 +7,6 @@ import React, {
 } from 'react';
 import {
   ArrowLeft,
-  ArrowRight,
   ArrowUpRight,
   CheckCircle2,
   CircleHelp,
@@ -86,9 +84,8 @@ export const ProductsPage: React.FC = () => {
   const [activeDialog, setActiveDialog] = useState<'cart' | 'checkout' | null>(null);
   const [cartNotice, setCartNotice] = useState('');
   const [isCarouselPaused, setIsCarouselPaused] = useState(false);
-  const [isCarouselHovered, setIsCarouselHovered] = useState(false);
-  const [isCarouselFocused, setIsCarouselFocused] = useState(false);
   const [isCarouselInView, setIsCarouselInView] = useState(false);
+  const [isMarqueeFocused, setIsMarqueeFocused] = useState(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   const [checkoutError, setCheckoutError] = useState('');
   const [paymentMessage, setPaymentMessage] = useState('');
@@ -104,7 +101,7 @@ export const ProductsPage: React.FC = () => {
     address: '',
   });
   const dialogRef = useRef<HTMLElement>(null);
-  const productsCarouselRef = useRef<HTMLDivElement>(null);
+  const productsMarqueeRef = useRef<HTMLDivElement>(null);
 
   const visibleProducts = useMemo(
     () =>
@@ -127,35 +124,6 @@ export const ProductsPage: React.FC = () => {
     (total, line) => total + line.product.pricePaise * line.quantity,
     0
   );
-  const scrollProducts = useCallback(
-    (direction: -1 | 1) => {
-      const carousel = productsCarouselRef.current;
-      const firstCard = carousel?.querySelector<HTMLElement>('.product-card');
-      if (!carousel || !firstCard) return;
-
-      const maxScroll = carousel.scrollWidth - carousel.clientWidth;
-      if (maxScroll <= 1) return;
-
-      const gap = Number.parseFloat(window.getComputedStyle(carousel).gap) || 16;
-      const distance = firstCard.getBoundingClientRect().width + gap;
-      const nextPosition = carousel.scrollLeft + distance * direction;
-      const behavior = prefersReducedMotion ? 'auto' : 'smooth';
-
-      if (direction > 0) {
-        carousel.scrollTo({
-          left: nextPosition > maxScroll ? (carousel.scrollLeft >= maxScroll - 1 ? 0 : maxScroll) : nextPosition,
-          behavior,
-        });
-      } else {
-        carousel.scrollTo({
-          left: nextPosition < 0 ? maxScroll : nextPosition,
-          behavior,
-        });
-      }
-    },
-    [prefersReducedMotion]
-  );
-
   useEffect(() => {
     let isMounted = true;
     const previousTitle = document.title;
@@ -202,47 +170,16 @@ export const ProductsPage: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    productsCarouselRef.current?.scrollTo({ left: 0, behavior: 'auto' });
-  }, [activeCategory]);
-
-  useEffect(() => {
-    const carousel = productsCarouselRef.current;
-    if (!carousel) return;
+    const marquee = productsMarqueeRef.current;
+    if (!marquee) return;
 
     const observer = new IntersectionObserver(
       ([entry]) => setIsCarouselInView(entry.isIntersecting),
       { threshold: 0.1 }
     );
-    observer.observe(carousel);
+    observer.observe(marquee);
     return () => observer.disconnect();
   }, []);
-
-  useEffect(() => {
-    const carousel = productsCarouselRef.current;
-    if (
-      isCarouselPaused ||
-      isCarouselHovered ||
-      isCarouselFocused ||
-      prefersReducedMotion ||
-      !isCarouselInView ||
-      !carousel ||
-      carousel.scrollWidth <= carousel.clientWidth + 1
-    ) {
-      return;
-    }
-
-    const intervalId = window.setInterval(() => scrollProducts(1), 4200);
-    return () => window.clearInterval(intervalId);
-  }, [
-    activeCategory,
-    isCarouselFocused,
-    isCarouselHovered,
-    isCarouselInView,
-    isCarouselPaused,
-    prefersReducedMotion,
-    scrollProducts,
-    visibleProducts.length,
-  ]);
 
   useEffect(() => {
     if (!activeDialog) return;
@@ -389,6 +326,44 @@ export const ProductsPage: React.FC = () => {
     }
   };
 
+  const renderProductCard = (product: StoreProduct, isDuplicate = false) => {
+    const Icon = categoryIcons[product.categoryId];
+    return (
+      <article
+        className="product-card"
+        key={`${isDuplicate ? 'duplicate-' : ''}${product.id}`}
+        aria-hidden={isDuplicate || undefined}
+      >
+        <div className="product-card-image">
+          <img src={product.image} alt="" loading={isDuplicate ? 'eager' : 'lazy'} />
+          <span className="product-card-icon">
+            <Icon className="h-5 w-5" aria-hidden="true" />
+          </span>
+        </div>
+        <div className="product-card-content">
+          <p className="product-card-category">{product.categoryLabel}</p>
+          <h3>{product.name}</h3>
+          <p>{product.description}</p>
+          <p className="product-reference-price">
+            {referencePrice(product.pricePaise)}{' '}
+            <span>
+              / {product.unitLabel}{product.referenceOnly ? '*' : ''}
+            </span>
+          </p>
+          <button
+            type="button"
+            className="product-add-button"
+            onClick={() => addToCart(product)}
+            tabIndex={isDuplicate ? -1 : undefined}
+          >
+            <ShoppingCart className="h-4 w-4" aria-hidden="true" />
+            Add to cart
+          </button>
+        </div>
+      </article>
+    );
+  };
+
   return (
     <div className="products-page">
       <header className="products-header">
@@ -478,99 +453,55 @@ export const ProductsPage: React.FC = () => {
             {cartNotice}
           </p>
 
-          <div
-            className="products-carousel-shell"
-            onMouseEnter={() => setIsCarouselHovered(true)}
-            onMouseLeave={() => setIsCarouselHovered(false)}
-            onTouchStart={() => setIsCarouselHovered(true)}
-            onTouchEnd={() => setIsCarouselHovered(false)}
-            onFocusCapture={() => setIsCarouselFocused(true)}
-            onBlurCapture={(event) => {
-              const nextTarget = event.relatedTarget;
-              if (!(nextTarget instanceof Node) || !event.currentTarget.contains(nextTarget)) {
-                setIsCarouselFocused(false);
-              }
-            }}
-          >
+          <div className="products-marquee-shell">
             <div
-              className="products-carousel-controls"
+              className="products-marquee-controls"
               role="group"
-              aria-label="Product carousel controls"
+              aria-label="Product movement controls"
             >
               <p>
                 {prefersReducedMotion
                   ? 'Automatic movement is paused by your motion preference.'
-                  : 'Products move automatically. Hover or focus to pause.'}
+                  : 'Products glide continuously. Hover or focus to pause.'}
               </p>
-              <div>
-                <button
-                  type="button"
-                  onClick={() => scrollProducts(-1)}
-                  aria-label="Show previous products"
-                >
-                  <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setIsCarouselPaused((paused) => !paused)}
-                  aria-label={isCarouselPaused ? 'Resume product carousel' : 'Pause product carousel'}
-                  aria-pressed={isCarouselPaused}
-                >
-                  {isCarouselPaused ? (
-                    <Play className="h-4 w-4" aria-hidden="true" />
-                  ) : (
-                    <Pause className="h-4 w-4" aria-hidden="true" />
-                  )}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => scrollProducts(1)}
-                  aria-label="Show next products"
-                >
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={() => setIsCarouselPaused((paused) => !paused)}
+                aria-label={isCarouselPaused ? 'Resume product movement' : 'Pause product movement'}
+                aria-pressed={isCarouselPaused}
+              >
+                {isCarouselPaused ? (
+                  <Play className="h-4 w-4" aria-hidden="true" />
+                ) : (
+                  <Pause className="h-4 w-4" aria-hidden="true" />
+                )}
+              </button>
             </div>
             <div
-              className="products-grid products-carousel"
-              ref={productsCarouselRef}
+              className="products-marquee-viewport"
+              ref={productsMarqueeRef}
               role="region"
               aria-label="Garden products"
-              aria-roledescription="carousel"
               tabIndex={0}
+              onTouchStart={() => setIsCarouselPaused(true)}
+              onFocusCapture={() => setIsMarqueeFocused(true)}
+              onBlurCapture={(event) => {
+                const nextTarget = event.relatedTarget;
+                if (!(nextTarget instanceof Node) || !event.currentTarget.contains(nextTarget)) {
+                  setIsMarqueeFocused(false);
+                }
+              }}
             >
-            {visibleProducts.map((product) => {
-              const Icon = categoryIcons[product.categoryId];
-              return (
-                <article className="product-card" key={product.id}>
-                  <div className="product-card-image">
-                    <img src={product.image} alt="" loading="lazy" />
-                    <span className="product-card-icon">
-                      <Icon className="h-5 w-5" aria-hidden="true" />
-                    </span>
-                  </div>
-                  <div className="product-card-content">
-                    <p className="product-card-category">{product.categoryLabel}</p>
-                    <h3>{product.name}</h3>
-                    <p>{product.description}</p>
-                    <p className="product-reference-price">
-                      {referencePrice(product.pricePaise)}{' '}
-                      <span>
-                        / {product.unitLabel}{product.referenceOnly ? '*' : ''}
-                      </span>
-                    </p>
-                    <button
-                      type="button"
-                      className="product-add-button"
-                      onClick={() => addToCart(product)}
-                    >
-                      <ShoppingCart className="h-4 w-4" aria-hidden="true" />
-                      Add to cart
-                    </button>
-                  </div>
-                </article>
-              );
-            })}
+              <div
+                className={`products-marquee-track${isCarouselInView && !isCarouselPaused && !prefersReducedMotion ? ' is-running' : ''}${isMarqueeFocused ? ' is-focused' : ''}`}
+              >
+                <div className="products-marquee-group">
+                  {visibleProducts.map((product) => renderProductCard(product))}
+                </div>
+                <div className="products-marquee-group" aria-hidden="true">
+                  {visibleProducts.map((product) => renderProductCard(product, true))}
+                </div>
+              </div>
             </div>
           </div>
           {hasReferencePrices && (
