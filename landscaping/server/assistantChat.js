@@ -62,7 +62,7 @@ async function generateWithRetry(contents) {
                 content: message.parts.map((part) => part.text).join('\n'),
               })),
             ],
-            max_tokens: 140,
+            max_tokens: 512,
             temperature: 0.7,
           }),
           signal: AbortSignal.timeout(25_000),
@@ -84,7 +84,8 @@ async function generateWithRetry(contents) {
         model: 'gemini-3.6-flash',
         contents,
         config: {
-          maxOutputTokens: 140,
+          maxOutputTokens: 512,
+          thinkingConfig: { thinkingLevel: 'minimal' },
           systemInstruction:
             'You provide garden guidance for the AGES and Thanal Consortium in Kerala. AGES supports outreach and project coordination; Thanal handles landscape planning and site delivery. Directly answer the visitor’s question in 2–3 short sentences, around 25–45 words. Use plain text, no headings or long lists; give at most three examples and ask at most one brief follow-up. Give practical advice about tropical gardens. Do not invent policies, guarantees, availability or prices. Image previews are made separately in the planner.',
         },
