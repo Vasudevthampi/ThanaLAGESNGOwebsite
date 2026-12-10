@@ -1,0 +1,284 @@
+.partnership-page {
+  min-height: 100vh;
+  background: #f7f5ee;
+  color: #20382b;
+  font-family: var(--font-sans, "Plus Jakarta Sans", sans-serif);
+}
+
+.partnership-header {
+  background: #1f3a2c;
+  color: #f7f3e8;
+}
+
+.partnership-header-inner {
+  display: flex;
+  max-width: 76rem;
+  min-height: 4.5rem;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.partnership-back-link,
+.partnership-ages-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.partnership-back-link:hover,
+.partnership-ages-link:hover {
+  color: #e8b99f;
+}
+
+.partnership-page main {
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.partnership-intro {
+  display: flex;
+  min-height: 34rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 5rem 0 5.5rem;
+  text-align: center;
+}
+
+.partnership-logos {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.9rem, 3vw, 2rem);
+  margin-bottom: 2.5rem;
+}
+
+.partnership-logo-card {
+  display: grid;
+  width: clamp(8.5rem, 19vw, 13rem);
+  height: clamp(5.25rem, 10vw, 7rem);
+  place-items: center;
+  border: 1px solid rgba(32, 56, 43, 0.1);
+  border-radius: 0.45rem;
+  padding: 0.85rem;
+}
+
+.partnership-logo-ages {
+  background: #fff;
+}
+
+.partnership-logo-ages img {
+  display: block;
+  width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.partnership-logo-thanal {
+  border-color: #1f3a2c;
+  background: #1f3a2c;
+}
+
+.partnership-logo-thanal img {
+  display: block;
+  width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.partnership-times {
+  color: #8d9787;
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 1.6rem;
+}
+
+.partnership-eyebrow {
+  margin: 0;
+  color: #59715e;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.partnership-intro h1,
+.partnership-section-heading h2 {
+  color: #1f3a2c;
+  font-family: var(--font-serif, Georgia, serif);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+}
+
+.partnership-intro h1 {
+  max-width: 48rem;
+  margin: 0.9rem 0 1.1rem;
+  font-size: clamp(2.5rem, 6vw, 4.75rem);
+  line-height: 1.04;
+}
+
+.partnership-lead {
+  max-width: 45rem;
+  margin: 0;
+  color: #59645b;
+  font-size: clamp(0.95rem, 1.4vw, 1.08rem);
+  line-height: 1.8;
+}
+
+.partnership-contact-link {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 1.75rem;
+  border-radius: 9999px;
+  background: #1f3a2c;
+  padding: 0.7rem 1.2rem;
+  color: #fffefa;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.partnership-contact-link:hover {
+  transform: translateY(-1px);
+  background: #294a34;
+}
+
+.partnership-areas,
+.partnership-roles {
+  border-top: 1px solid rgba(32, 56, 43, 0.14);
+  padding: 4.5rem 0;
+}
+
+.partnership-section-heading {
+  margin-bottom: 2rem;
+}
+
+.partnership-section-heading h2 {
+  margin: 0.55rem 0 0;
+  font-size: clamp(2rem, 4vw, 3.15rem);
+  line-height: 1.1;
+}
+
+.partnership-area-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.partnership-area-list li {
+  border-top: 1px solid rgba(32, 56, 43, 0.14);
+  padding: 1rem 0;
+  color: #46564a;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.partnership-role-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.partnership-role {
+  border: 1px solid rgba(32, 56, 43, 0.12);
+  background: #fffefa;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.partnership-role-label {
+  margin: 0 0 0.75rem;
+  color: #59715e;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.partnership-role h3 {
+  margin: 0 0 1.25rem;
+  color: #1f3a2c;
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: clamp(1.45rem, 2.5vw, 2rem);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.partnership-role ul {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding-left: 1.15rem;
+  color: #59645b;
+  font-size: 0.88rem;
+  line-height: 1.65;
+}
+
+.partnership-legal-note {
+  border-top: 1px solid rgba(32, 56, 43, 0.14);
+  padding: 1.5rem 0 2.5rem;
+  color: #647064;
+  font-size: 0.74rem;
+  line-height: 1.7;
+}
+
+@media (max-width: 640px) {
+  .partnership-header-inner,
+  .partnership-page main {
+    padding-right: 1.1rem;
+    padding-left: 1.1rem;
+  }
+
+  .partnership-header-inner {
+    min-height: 4rem;
+  }
+
+  .partnership-intro {
+    min-height: 0;
+    padding: 4rem 0;
+  }
+
+  .partnership-logos {
+    gap: 0.65rem;
+    margin-bottom: 2rem;
+  }
+
+  .partnership-logo-card {
+    width: clamp(7rem, 34vw, 9.5rem);
+    height: 5rem;
+    padding: 0.6rem;
+  }
+
+  .partnership-area-list,
+  .partnership-role-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .partnership-areas,
+  .partnership-roles {
+    padding: 3.25rem 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .partnership-page *,
+  .partnership-page *::before,
+  .partnership-page *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.partnership-page :is(p, li, dd, blockquote, figcaption, address) {
+  line-height: 1.5;
+}

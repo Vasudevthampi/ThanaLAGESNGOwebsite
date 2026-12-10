@@ -1,0 +1,42 @@
+{
+  "rewrites": [
+    { "source": "/partnership", "destination": "/" },
+    { "source": "/products", "destination": "/" },
+    { "source": "/estimate", "destination": "/" },
+    { "source": "/services", "destination": "/" },
+    { "source": "/projects", "destination": "/" },
+    { "source": "/designs", "destination": "/" },
+    { "source": "/portfolio", "destination": "/" },
+    { "source": "/gallery", "destination": "/" },
+    { "source": "/clients", "destination": "/" },
+    { "source": "/before-after", "destination": "/" },
+    { "source": "/about", "destination": "/" },
+    { "source": "/philosophy", "destination": "/" },
+    { "source": "/how-we-work", "destination": "/" },
+    { "source": "/testimonials", "destination": "/" },
+    { "source": "/garden-planner", "destination": "/" },
+    { "source": "/contact", "destination": "/" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        {
+          "key": "Content-Security-Policy",
+          "value": "base-uri 'self'; object-src 'none'; frame-ancestors 'none'"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=31536000"
+        }
+      ]
+    }
+  ]
+}
