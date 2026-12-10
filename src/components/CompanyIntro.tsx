@@ -2,24 +2,24 @@ import React from 'react';
 
 const companyMetrics = [
   {
-    value: 'AGES',
-    title: 'Community & project outreach',
-    detail: 'Connecting people, organisations and ideas',
-  },
-  {
     value: 'Thanal',
     title: 'Landscape planning & delivery',
-    detail: 'Turning site plans into working outdoor spaces',
+    detail: 'Turning site plans into working gardens, farms and outdoor spaces',
+  },
+  {
+    value: 'AGES',
+    title: 'Community & project outreach',
+    detail: 'Connecting people, institutions and consortium initiatives',
   },
   {
     value: 'Homes',
-    title: 'Gardens & courtyards',
-    detail: 'Places to gather, rest and spend time outside',
+    title: 'Gardens, resorts & courtyards',
+    detail: 'Places to gather, rest and spend time outdoors',
   },
   {
-    value: 'Shared',
-    title: 'Agriculture & environment',
-    detail: 'Projects shaped around local needs and conditions',
+    value: 'Farms',
+    title: 'Agriculture & agritech projects',
+    detail: 'Land development, polyhouses, precision farming and consultancy',
   },
 ];
 
@@ -32,7 +32,7 @@ export const CompanyIntro: React.FC = () => (
     <div className="company-intro-inner">
       <div className="company-intro-copy">
         <p className="company-intro-eyebrow">
-          Thanal Landscapes &amp; AGES
+          Thanal Landscapes &amp; AGES Consortium
           <span aria-hidden="true">/</span>
           Working together across Kerala
         </p>
@@ -40,11 +40,11 @@ export const CompanyIntro: React.FC = () => (
           Different strengths. Shared work on the ground.
         </h2>
         <p className="company-intro-description">
-          The Agriculture and Ecosystem Management Group (AGES) brings
-          community outreach and project coordination. Thanal brings landscape
-          planning and delivery. We work together on gardens, agricultural
-          projects and greener public spaces, starting with what each place
-          needs.
+          Thanal Landscapes brings technical planning, landscape design and site
+          delivery, while the Agriculture and Ecosystem Management Group (AGES)
+          supports outreach and project coordination. Together as a consortium, we
+          deliver gardens, agricultural land development, farm tourism and greener
+          public spaces shaped around what each place needs.
         </p>
         <p className="company-intro-meaning">
           <span>One consortium, two teams</span>

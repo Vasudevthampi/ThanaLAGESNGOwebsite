@@ -74,29 +74,29 @@ export const PartnershipPage: React.FC = () => {
 
       <main>
         <section className="partnership-intro" aria-labelledby="partnership-title">
-          <div className="partnership-logos" aria-label="AGES and Thanal Consortium">
+          <div className="partnership-logos" aria-label="Thanal and AGES Consortium">
+            <div className="partnership-logo-card partnership-logo-thanal">
+              <img src="/images/thanal-nav-logo.png" alt="Thanal Landscapes" />
+            </div>
+            <span className="partnership-times" aria-hidden="true">
+              ×
+            </span>
             <div className="partnership-logo-card partnership-logo-ages">
               <img
                 src="/images/ages-logo.svg"
                 alt="Agriculture and Ecosystem Management Group (AGES)"
               />
             </div>
-            <span className="partnership-times" aria-hidden="true">
-              ×
-            </span>
-            <div className="partnership-logo-card partnership-logo-thanal">
-              <img src="/images/thanal-nav-logo.png" alt="Thanal Landscapes" />
-            </div>
           </div>
 
-          <p className="partnership-eyebrow">The AGES &amp; Thanal Consortium</p>
+          <p className="partnership-eyebrow">The Thanal &amp; AGES Consortium</p>
           <h1 id="partnership-title">Two teams working on shared projects.</h1>
           <p className="partnership-lead">
-            The Agriculture and Ecosystem Management Group (AGES) and Thanal
-            Landscapes bring different strengths to the same table. AGES
-            supports outreach and project coordination; Thanal leads landscape
-            planning and site delivery. The scope and responsibilities are
-            agreed for each project.
+            Thanal Landscapes and the Agriculture and Ecosystem Management Group
+            (AGES) bring different strengths to the same table. Thanal leads
+            landscape planning and site delivery, while AGES supports outreach
+            and project coordination. The scope and responsibilities are agreed
+            for each project.
           </p>
           <a className="partnership-contact-link" href="/estimate">
             Talk to our team
@@ -123,19 +123,19 @@ export const PartnershipPage: React.FC = () => {
           </div>
           <div className="partnership-role-grid">
             <article className="partnership-role">
-              <p className="partnership-role-label">AGES</p>
-              <h3>Outreach &amp; project coordination</h3>
+              <p className="partnership-role-label">THANAL LANDSCAPES</p>
+              <h3>Landscape planning &amp; delivery</h3>
               <ul>
-                {agesResponsibilities.map((responsibility) => (
+                {thanalResponsibilities.map((responsibility) => (
                   <li key={responsibility}>{responsibility}</li>
                 ))}
               </ul>
             </article>
             <article className="partnership-role">
-              <p className="partnership-role-label">THANAL LANDSCAPES</p>
-              <h3>Landscape planning &amp; delivery</h3>
+              <p className="partnership-role-label">AGES</p>
+              <h3>Outreach &amp; project coordination</h3>
               <ul>
-                {thanalResponsibilities.map((responsibility) => (
+                {agesResponsibilities.map((responsibility) => (
                   <li key={responsibility}>{responsibility}</li>
                 ))}
               </ul>

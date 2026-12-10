@@ -3,12 +3,12 @@ import { ArrowUp, Mail, MapPin, Phone } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 
 const disciplines = [
-  'Garden planning',
-  'Paths, steps & walls',
-  'Courtyards & terraces',
-  'Water features',
-  'Planting',
-  'Irrigation & garden care',
+  'Garden planning & annual care',
+  'Agriculture land development',
+  'Farm tourism & resort ambiance',
+  'Vertical gardens & hydroponics',
+  'Precision farming & polyhouses',
+  'Farm & agricultural consultancy',
 ];
 
 const exploreLinks = [
@@ -33,7 +33,7 @@ export const MinimalFooter: React.FC = () => {
       <div className="footer-shell">
         <div className="footer-main">
           <div className="footer-brand">
-            <div className="footer-consortium-lockup" aria-label="Thanal and AGES">
+            <div className="footer-consortium-lockup" aria-label="Thanal and AGES Consortium">
               <BrandLogo
                 emblemUrl="/images/thanal-nav-logo.png"
                 size="lg"
@@ -46,16 +46,16 @@ export const MinimalFooter: React.FC = () => {
             </div>
             <p className="footer-tagline">
               Thanal Landscapes × Agriculture and Ecosystem Management Group
-              (AGES)
+              (AGES) Consortium
             </p>
             <p className="footer-description">
-              AGES supports outreach and project coordination. Thanal brings
-              landscape planning and site delivery. We work together on
+              Thanal brings landscape planning and site delivery, while AGES
+              supports outreach and project coordination. We work together on
               gardens, agricultural projects and shared spaces.
             </p>
             <p className="footer-credentials">
-              Thanal Landscapes is a registered society (T.889/03). The
-              consortium works through agreed, project-specific collaboration.
+              The Thanal &amp; AGES Consortium works through agreed,
+              project-specific collaboration across Kerala and nearby states.
             </p>
           </div>
 
@@ -86,7 +86,7 @@ export const MinimalFooter: React.FC = () => {
             <div className="footer-address">
               <MapPin className="h-4 w-4" aria-hidden="true" />
               <p>
-                Thanal Landscapes · Registered office
+                Thanal Landscapes
                 <br />
                 Anra 22, Kaimanam P.O.
                 <br />
@@ -112,12 +112,11 @@ export const MinimalFooter: React.FC = () => {
         <div className="footer-bottom">
           <div>
             <p>
-              © {new Date().getFullYear()} Thanal Landscapes (Registered
-              Society T.889/03)
+              © {new Date().getFullYear()} Thanal Landscapes
             </p>
             <p>
-              Working with Agriculture and Ecosystem Management Group (AGES)
-              through a contractual consortium collaboration.
+              In consortium collaboration with Agriculture and Ecosystem
+              Management Group (AGES).
             </p>
           </div>
 

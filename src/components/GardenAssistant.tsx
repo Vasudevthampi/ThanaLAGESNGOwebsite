@@ -1,10 +1,15 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Bot, LoaderCircle, MessageCircle, Send, Sparkles, X } from 'lucide-react';
+import { Bot, LoaderCircle, MessageCircle, RotateCcw, Send, Sparkles, X } from 'lucide-react';
 
 interface ChatMessage {
   role: 'user' | 'assistant';
   text: string;
 }
+
+const initialAssistantMessage: ChatMessage = {
+  role: 'assistant',
+  text: 'Hi! I can help with garden ideas, plant choices and things to consider for a space in Kerala. What are you working on?',
+};
 
 const starterQuestions = [
   'Which plants suit a sunny Kerala garden?',
@@ -19,15 +24,11 @@ interface GardenAssistantProps {
 }
 
 export const GardenAssistant: React.FC<GardenAssistantProps> = ({ onClose }) => {
-  const [messages, setMessages] = useState<ChatMessage[]>([
-    {
-      role: 'assistant',
-      text: 'Hi! I can help with garden ideas, plant choices and things to consider for a space in Kerala. What are you working on?',
-    },
-  ]);
+  const [messages, setMessages] = useState<ChatMessage[]>([initialAssistantMessage]);
   const [question, setQuestion] = useState('');
   const [isSending, setIsSending] = useState(false);
   const [error, setError] = useState('');
+  const [failedPrompt, setFailedPrompt] = useState<string | null>(null);
   const conversationRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -35,14 +36,20 @@ export const GardenAssistant: React.FC<GardenAssistantProps> = ({ onClose }) => 
     conversation?.scrollTo({ top: conversation.scrollHeight, behavior: 'smooth' });
   }, [messages, isSending]);
 
-  const askAssistant = async (text: string) => {
+  const askAssistant = async (text: string, isRetry = false) => {
     const trimmed = text.trim();
     if (!trimmed || isSending) return;
 
-    const nextMessages = [...messages, { role: 'user' as const, text: trimmed }];
+    const baseMessages =
+      isRetry && messages[messages.length - 1]?.role === 'user'
+        ? messages.slice(0, -1)
+        : messages;
+    const nextMessages = [...baseMessages, { role: 'user' as const, text: trimmed }];
+
     setMessages(nextMessages);
-    setQuestion('');
+    if (!isRetry) setQuestion('');
     setError('');
+    setFailedPrompt(null);
     setIsSending(true);
 
     const controller = new AbortController();
@@ -56,7 +63,22 @@ export const GardenAssistant: React.FC<GardenAssistantProps> = ({ onClose }) => 
         body: JSON.stringify({ messages: nextMessages.slice(-12) }),
         signal: controller.signal,
       });
-      const result: unknown = await response.json();
+
+      const contentType = response.headers.get('content-type') || '';
+      const rawText = await response.text();
+      let result: unknown = null;
+      if (rawText) {
+        try {
+          result = JSON.parse(rawText);
+        } catch {
+          result = null;
+        }
+      }
+
+      if (!contentType.includes('application/json') || result === null) {
+        throw new Error('The assistant service is still warming up or unreachable. Please try again.');
+      }
+
       const errorMessage =
         result && typeof result === 'object' && 'error' in result && typeof result.error === 'string'
           ? result.error
@@ -73,6 +95,7 @@ export const GardenAssistant: React.FC<GardenAssistantProps> = ({ onClose }) => 
       }
       setMessages((current) => [...current, { role: 'assistant', text: reply }]);
     } catch (requestError) {
+      setFailedPrompt(trimmed);
       setError(
         controller.signal.aborted
           ? 'The assistant is taking too long to respond. Please try again.'
@@ -84,6 +107,14 @@ export const GardenAssistant: React.FC<GardenAssistantProps> = ({ onClose }) => 
       window.clearTimeout(timeoutId);
       setIsSending(false);
     }
+  };
+
+  const resetChat = () => {
+    if (isSending) return;
+    setMessages([initialAssistantMessage]);
+    setQuestion('');
+    setError('');
+    setFailedPrompt(null);
   };
 
   return (
@@ -111,14 +142,28 @@ export const GardenAssistant: React.FC<GardenAssistantProps> = ({ onClose }) => 
             </h2>
           </div>
         </div>
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="Close garden assistant"
-          className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-white/80 transition hover:bg-white/10 hover:text-white"
-        >
-          <X className="h-4 w-4" aria-hidden="true" />
-        </button>
+        <div className="flex items-center gap-1">
+          {messages.length > 1 && (
+            <button
+              type="button"
+              onClick={resetChat}
+              disabled={isSending}
+              aria-label="Reset conversation"
+              title="New conversation"
+              className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-white/80 transition hover:bg-white/10 hover:text-white disabled:opacity-40"
+            >
+              <RotateCcw className="h-4 w-4" aria-hidden="true" />
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close garden assistant"
+            className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-white/80 transition hover:bg-white/10 hover:text-white"
+          >
+            <X className="h-4 w-4" aria-hidden="true" />
+          </button>
+        </div>
       </div>
 
       <div className="p-3 sm:p-4">
@@ -170,9 +215,20 @@ export const GardenAssistant: React.FC<GardenAssistantProps> = ({ onClose }) => 
           )}
 
           {error && (
-            <p role="alert" className="mt-3 text-xs leading-5 text-[var(--site-terracotta)]">
-              {error}
-            </p>
+            <div role="alert" className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#904b33]/25 bg-[#fff8f5] px-3 py-2 text-xs leading-5 text-[var(--site-terracotta)]">
+              <span className="flex-1">{error}</span>
+              {failedPrompt && (
+                <button
+                  type="button"
+                  onClick={() => void askAssistant(failedPrompt, true)}
+                  disabled={isSending}
+                  className="inline-flex items-center gap-1 rounded-full border border-[#904b33]/35 bg-white px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#904b33] transition hover:bg-[#904b33] hover:text-white disabled:opacity-50"
+                >
+                  <RotateCcw className="h-3 w-3" />
+                  Retry
+                </button>
+              )}
+            </div>
           )}
 
           <form

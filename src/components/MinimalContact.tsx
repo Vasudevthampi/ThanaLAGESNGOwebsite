@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Phone, MessageCircle, MapPin, Check, CheckCircle, ArrowRight, ChevronDown, Mail } from 'lucide-react';
+import { Phone, MessageCircle, MapPin, Check, CheckCircle, ArrowRight, ChevronDown, Mail, Copy, ExternalLink } from 'lucide-react';
 
 interface MinimalContactProps {
   initialNotes?: string;
@@ -49,6 +49,7 @@ export const MinimalContact: React.FC<MinimalContactProps> = ({ initialNotes = '
   const [timeline, setTimeline] = useState('1_month');
   const [notes, setNotes] = useState(initialNotes);
   const [submitted, setSubmitted] = useState(false);
+  const [copiedEnquiry, setCopiedEnquiry] = useState(false);
   const [districtOpen, setDistrictOpen] = useState(false);
   const [activeDistrictIndex, setActiveDistrictIndex] = useState(0);
   const districtSelectRef = useRef<HTMLDivElement>(null);
@@ -122,22 +123,41 @@ export const MinimalContact: React.FC<MinimalContactProps> = ({ initialNotes = '
   };
 
   const whatsappMessage = notes.trim()
-    ? `Hello, I found the AGES and Thanal Consortium website.\n\n${notes.trim()}`
-    : 'Hello, I found the AGES and Thanal Consortium website and would like to discuss a project.';
+    ? `Hello, I found the Thanal and AGES Consortium website.\n\n${notes.trim()}`
+    : 'Hello, I found the Thanal and AGES Consortium website and would like to discuss a project.';
   const whatsappUrl = `https://wa.me/919446394165?text=${encodeURIComponent(whatsappMessage)}`;
+
+  const formattedEnquiry = [
+    'Hello, I found the Thanal and AGES Consortium website.',
+    `My name is ${name}.`,
+    `Email: ${email}`,
+    `Phone: ${phone}`,
+    `Location: ${district}`,
+    `Project type: ${propertyTypeOptions.find((option) => option.value === propertyType)?.label}`,
+    `Timing: ${timelineOptions.find((option) => option.value === timeline)?.label}`,
+    `Notes: ${notes || 'I would like to talk about a landscape or agriculture project.'}`,
+  ].join('\n');
+
+  const submittedWhatsappUrl = `https://wa.me/919446394165?text=${encodeURIComponent(formattedEnquiry)}`;
+  const submittedMailtoUrl = `mailto:thanaltvm@gmail.com?subject=${encodeURIComponent(
+    `Landscape Enquiry - ${name} (${district})`
+  )}&body=${encodeURIComponent(formattedEnquiry)}`;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!name || !phone) return;
-
-    // Compose WhatsApp message directly to official number +91 9446394165
-    const msg = encodeURIComponent(
-      `Hello, I found the AGES and Thanal Consortium website.\nMy name is ${name}.\nEmail: ${email}\nPhone: ${phone}\nLocation: ${district}\nProject type: ${propertyTypeOptions.find((option) => option.value === propertyType)?.label}\nTiming: ${timelineOptions.find((option) => option.value === timeline)?.label}\nNotes: ${notes || 'I would like to talk about a landscape or garden project.'}`
-    );
-
-    // Open WhatsApp
-    window.open(`https://wa.me/919446394165?text=${msg}`, '_blank');
+    setCopiedEnquiry(false);
     setSubmitted(true);
+  };
+
+  const handleCopyEnquiry = async () => {
+    try {
+      await navigator.clipboard.writeText(formattedEnquiry);
+      setCopiedEnquiry(true);
+      window.setTimeout(() => setCopiedEnquiry(false), 2000);
+    } catch {
+      // Clipboard may be restricted in sandboxed previews
+    }
   };
 
   return (
@@ -148,13 +168,13 @@ export const MinimalContact: React.FC<MinimalContactProps> = ({ initialNotes = '
         <div className="text-center max-w-2xl mx-auto mb-12">
           <div className="contact-kicker mb-3 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-semibold uppercase tracking-wider">
             <MapPin className="h-3.5 w-3.5" />
-            <span>Landscape enquiries · Kerala &amp; nearby states</span>
+            <span>Landscape &amp; agriculture enquiries · Kerala</span>
           </div>
           <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#142318] dark:text-stone-100">
             Tell us what you have in mind
           </h2>
           <p className="text-sm text-stone-600 dark:text-stone-400 mt-2">
-            AGES supports outreach and project coordination. Thanal brings landscape planning and site delivery.
+            Thanal brings landscape planning and site delivery, while AGES supports outreach and project coordination.
           </p>
         </div>
 
@@ -163,7 +183,7 @@ export const MinimalContact: React.FC<MinimalContactProps> = ({ initialNotes = '
             
             <div className="office-panel lg:col-span-5 space-y-6 rounded-2xl p-6 sm:p-7">
               <div>
-                <p className="office-eyebrow text-[10px] font-bold uppercase tracking-[0.18em]">AGES &amp; Thanal · Kerala</p>
+                <p className="office-eyebrow text-[10px] font-bold uppercase tracking-[0.18em]">Thanal &amp; AGES Consortium · Kerala</p>
                 <h3 className="office-heading mt-2 font-serif text-2xl font-semibold sm:text-3xl">
                   Start with a conversation
                 </h3>
@@ -171,7 +191,7 @@ export const MinimalContact: React.FC<MinimalContactProps> = ({ initialNotes = '
                   Tell us where the site is and what you hope to change. We’ll help work out a sensible next step.
                 </p>
                 <p className="office-copy mt-3 text-xs leading-6 sm:text-sm">
-                  AGES supports outreach and project coordination. Thanal handles landscape planning and site delivery.
+                  Thanal handles landscape planning and site delivery, while AGES supports outreach and project coordination.
                 </p>
               </div>
 
@@ -242,19 +262,56 @@ export const MinimalContact: React.FC<MinimalContactProps> = ({ initialNotes = '
 
             <div className="inquiry-panel lg:col-span-7 rounded-2xl border p-6 sm:p-8 lg:p-9">
               {submitted ? (
-                <div className="text-center py-10 space-y-3">
+                <div className="text-center py-8 space-y-4">
                   <div className="w-14 h-14 bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400 rounded-full flex items-center justify-center mx-auto">
                     <CheckCircle className="w-7 h-7" />
                   </div>
                   <h3 className="font-serif font-bold text-xl text-stone-900 dark:text-stone-100">
                     Your message is ready
                   </h3>
-                  <p className="text-xs sm:text-sm text-stone-600 dark:text-stone-400 max-w-sm mx-auto">
-                    WhatsApp should open with your message addressed to <span className="font-mono font-semibold">+91 9446394165</span>. Review it and press Send to contact us.
+                  <p className="text-xs sm:text-sm text-stone-600 dark:text-stone-400 max-w-md mx-auto">
+                    Send your enquiry directly to <span className="font-mono font-semibold">+91 9446394165</span> on WhatsApp, open it in email, or copy the details below.
                   </p>
+                  <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+                    <a
+                      href={submittedWhatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-full bg-[#1f3a2c] px-5 py-2.5 text-xs font-bold text-white transition hover:bg-[#294a34]"
+                    >
+                      <MessageCircle className="w-4 h-4" />
+                      <span>Open WhatsApp</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                    <a
+                      href={submittedMailtoUrl}
+                      className="inline-flex items-center gap-2 rounded-full border border-[#1f3a2c] px-4 py-2.5 text-xs font-bold text-[#1f3a2c] transition hover:bg-[#e6ecdf]"
+                    >
+                      <Mail className="w-4 h-4" />
+                      <span>Send via Email</span>
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => void handleCopyEnquiry()}
+                      className="inline-flex items-center gap-2 rounded-full border border-[#e8ddc9] px-4 py-2.5 text-xs font-semibold text-[#1f3a2c] transition hover:border-[#5f7d55]"
+                    >
+                      {copiedEnquiry ? (
+                        <>
+                          <Check className="w-4 h-4 text-emerald-700" />
+                          <span>Copied</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="w-4 h-4" />
+                          <span>Copy details</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
                   <button
+                    type="button"
                     onClick={() => setSubmitted(false)}
-                    className="text-xs text-emerald-700 dark:text-emerald-400 underline font-semibold cursor-pointer"
+                    className="text-xs text-emerald-700 dark:text-emerald-400 underline font-semibold cursor-pointer pt-2"
                   >
                     Submit another inquiry
                   </button>

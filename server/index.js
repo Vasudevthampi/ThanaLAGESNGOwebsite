@@ -20,10 +20,9 @@ app.use(express.json({ limit: '16kb' }));
 app.use((request, response, next) => {
   response.setHeader('X-Content-Type-Options', 'nosniff');
   response.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
-  response.setHeader('X-Frame-Options', 'DENY');
   response.setHeader(
     'Content-Security-Policy',
-    "base-uri 'self'; object-src 'none'; frame-ancestors 'none'"
+    "base-uri 'self'; object-src 'none'"
   );
   response.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
   if (process.env.NODE_ENV === 'production') {
@@ -81,7 +80,7 @@ app.post('/api/payments/verify', verifyPaymentHandler);
 if (isDevelopment) {
   const vite = await createViteServer({
     configFile: path.join(root, 'vite.config.ts'),
-    server: { middlewareMode: true },
+    server: { middlewareMode: true, allowedHosts: true },
     appType: 'custom',
   });
 

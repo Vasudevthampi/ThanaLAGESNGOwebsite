@@ -144,7 +144,7 @@ export const ProductsPage: React.FC = () => {
     document.title = 'Garden Products | Thanal & AGES Consortium';
     if (description) {
       description.content =
-        'Browse sample pots and lawn products from the AGES and Thanal Consortium. Listings and prices are for reference only.';
+        'Browse sample pots and lawn products from the Thanal and AGES Consortium. Listings and prices are for reference only.';
     }
 
     void fetchJson<PaymentStatus>('/api/payments/status', { cache: 'no-store' })
@@ -362,7 +362,7 @@ export const ProductsPage: React.FC = () => {
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             <span>Back to home</span>
           </a>
-          <span className="products-header-wordmark">AGES × Thanal Consortium</span>
+          <span className="products-header-wordmark">Thanal × AGES Consortium</span>
           <div className="products-header-actions">
             <a className="products-header-contact" href="/contact">
               Plan a project
@@ -387,7 +387,7 @@ export const ProductsPage: React.FC = () => {
           <p className="products-eyebrow">Garden supplies · Kerala</p>
           <h1 id="products-title">Find something for your garden.</h1>
           <p className="products-lead">
-            Browse pots and grass from the AGES and Thanal Consortium. These
+            Browse pots and grass from the Thanal and AGES Consortium. These
             listings are a starting point; ask us about current stock, delivery
             and what will work for your space.
           </p>
@@ -530,7 +530,7 @@ export const ProductsPage: React.FC = () => {
           </div>
           <a
             className="products-contact-link"
-            href="https://wa.me/919446394165?text=Hello%2C%20I%20found%20the%20AGES%20and%20Thanal%20Consortium%20website%20and%20would%20like%20to%20ask%20about%20garden%20products."
+            href="https://wa.me/919446394165?text=Hello%2C%20I%20found%20the%20Thanal%20and%20AGES%20Consortium%20website%20and%20would%20like%20to%20ask%20about%20garden%20products."
             target="_blank"
             rel="noopener noreferrer"
           >

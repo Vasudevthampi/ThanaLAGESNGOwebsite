@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowRight, MapPin, Sparkles } from 'lucide-react';
+import { ArrowRight, MapPin, Sparkles, Sprout } from 'lucide-react';
 
 interface MinimalHeroProps {
   onExploreProjects: () => void;
   onOpenStudio: () => void;
+  onOpenAgricultureLand: () => void;
   onContact: () => void;
 }
 
@@ -15,6 +16,7 @@ const DESKTOP_HERO_VIDEO_POSTER = '/videos/tropical-garden-broll-poster.jpeg';
 export const MinimalHero: React.FC<MinimalHeroProps> = ({
   onExploreProjects,
   onOpenStudio,
+  onOpenAgricultureLand,
   onContact,
 }) => {
   const [isMobileViewport, setIsMobileViewport] = useState(
@@ -65,13 +67,13 @@ export const MinimalHero: React.FC<MinimalHeroProps> = ({
         <span>THANAL LANDSCAPES × AGES CONSORTIUM</span>
         <span className="hero-stage-location">
           <MapPin className="h-3.5 w-3.5" />
-          KERALA · SOCIETY T.889/03
+          KERALA
         </span>
       </div>
 
       <div className="hero-stage-content">
         <p className="hero-stage-kicker">
-          AGRICULTURE AND ECOSYSTEM MANAGEMENT GROUP (AGES) × THANAL LANDSCAPES
+          THANAL LANDSCAPES × AGRICULTURE AND ECOSYSTEM MANAGEMENT GROUP (AGES)
         </p>
         <h1 id="hero-heading" className="hero-stage-title">
           GARDENS
@@ -85,17 +87,20 @@ export const MinimalHero: React.FC<MinimalHeroProps> = ({
         <div className="hero-stage-bottom">
           <div>
             <p className="hero-stage-description">
-              We’re Thanal and AGES. Together, we plan and deliver outdoor
-              spaces shaped by Kerala’s weather, land and everyday life.
+              We’re Thanal Landscapes and AGES Consortium. Together, we plan and
+              deliver gardens, outdoor spaces and agricultural projects shaped by
+              Kerala’s weather, land and everyday life.
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
               <button
+                type="button"
                 onClick={onExploreProjects}
                 className="editorial-button editorial-button-primary"
               >
-                Explore our work <ArrowRight className="h-4 w-4" />
+                Explore our works <ArrowRight className="h-4 w-4" />
               </button>
               <button
+                type="button"
                 onClick={onOpenStudio}
                 className="editorial-button editorial-button-glass"
               >
@@ -103,10 +108,19 @@ export const MinimalHero: React.FC<MinimalHeroProps> = ({
                 Garden planner
               </button>
               <button
+                type="button"
+                onClick={onOpenAgricultureLand}
+                className="editorial-button editorial-button-glass"
+              >
+                <Sprout className="h-4 w-4" />
+                Agriculture land development
+              </button>
+              <button
+                type="button"
                 onClick={onContact}
                 className="editorial-button editorial-button-glass"
               >
-                Start a project <ArrowRight className="h-4 w-4" />
+                Start project <ArrowRight className="h-4 w-4" />
               </button>
             </div>
           </div>

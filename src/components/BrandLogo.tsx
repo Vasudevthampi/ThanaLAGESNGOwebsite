@@ -66,7 +66,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
 
           {showSubtitle && (
             <span className={`text-[9px] tracking-wider uppercase font-sans font-medium leading-tight ${light ? 'text-[#f7f3e8]' : 'text-stone-500 dark:text-stone-400'}`}>
-              Reg. Society T.889/03
+              Kerala
             </span>
           )}
         </div>

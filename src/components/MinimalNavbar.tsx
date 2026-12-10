@@ -119,7 +119,7 @@ export const MinimalNavbar: React.FC<MinimalNavbarProps> = ({
             target="_blank"
             rel="noopener noreferrer"
             className="site-header-partnership-action"
-            aria-label="View the AGES and Thanal Consortium in a new tab"
+            aria-label="View the Thanal and AGES Consortium in a new tab"
           >
             <Handshake className="h-4 w-4" aria-hidden="true" />
             <span>Consortium</span>
@@ -143,7 +143,7 @@ export const MinimalNavbar: React.FC<MinimalNavbarProps> = ({
             onClick={() => handleNavClick('inquire')}
             className="site-header-project-cta"
           >
-            Start a project
+            Start project
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
@@ -155,7 +155,7 @@ export const MinimalNavbar: React.FC<MinimalNavbarProps> = ({
             target="_blank"
             rel="noopener noreferrer"
             className="site-header-partnership-mobile"
-            aria-label="View the AGES and Thanal Consortium in a new tab"
+            aria-label="View the Thanal and AGES Consortium in a new tab"
           >
             <Handshake className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Consortium</span>
@@ -208,7 +208,7 @@ export const MinimalNavbar: React.FC<MinimalNavbarProps> = ({
             onClick={() => handleNavClick('inquire')}
             className="site-header-project-cta w-full justify-between"
           >
-            Start a project
+            Start project
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </button>
 
@@ -221,7 +221,7 @@ export const MinimalNavbar: React.FC<MinimalNavbarProps> = ({
             </a>
 
             <a
-              href="https://wa.me/919446394165?text=Hello%20AGES%20and%20Thanal%20Consortium%2C%20I%20would%20like%20to%20discuss%20a%20garden%20project."
+              href="https://wa.me/919446394165?text=Hello%20Thanal%20and%20AGES%20Consortium%2C%20I%20would%20like%20to%20discuss%20a%20garden%20or%20agriculture%20project."
               target="_blank"
               rel="noopener noreferrer"
               className="text-xs font-semibold text-emerald-950 dark:text-emerald-200"

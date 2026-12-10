@@ -22,6 +22,7 @@ export const GardenAssistantWidget: React.FC = () => {
         id="garden-assistant-popup"
         className="garden-assistant-popup"
         hidden={!isOpen}
+        aria-hidden={!isOpen}
       >
         <GardenAssistant onClose={() => setIsOpen(false)} />
       </div>

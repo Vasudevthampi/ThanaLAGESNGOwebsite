@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
-import { ArrowLeft, ArrowRight, Check, Leaf, MapPin, Sprout } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { ArrowLeft, ArrowRight, Check, Copy, Leaf, MapPin, Sprout } from 'lucide-react';
 import type { LandscapePhoto } from '../data/photos';
+import type { ServicePlannerPreset } from './ServicesSection';
 
 type SpaceType = 'home-garden' | 'courtyard' | 'terrace' | 'commercial';
 type GardenStyle = 'tropical' | 'kerala' | 'modern' | 'low-maintenance';
@@ -19,6 +20,8 @@ interface LandscapeStudioProps {
   onRequestQuote: (brief: string) => void;
   inspirationPhoto?: LandscapePhoto | null;
   onClearInspiration?: () => void;
+  preset?: ServicePlannerPreset | null;
+  onClearPreset?: () => void;
 }
 
 const spaceOptions: { id: SpaceType; title: string; description: string }[] = [
@@ -65,9 +68,22 @@ export const LandscapeStudio: React.FC<LandscapeStudioProps> = ({
   onRequestQuote,
   inspirationPhoto,
   onClearInspiration,
+  preset,
+  onClearPreset,
 }) => {
   const [step, setStep] = useState(1);
   const [choices, setChoices] = useState<PlannerChoices>(initialChoices);
+  const [copiedBrief, setCopiedBrief] = useState(false);
+
+  useEffect(() => {
+    if (!preset) return;
+    setChoices((current) => ({
+      ...current,
+      space: preset.space,
+      features: preset.features,
+    }));
+    setStep(1);
+  }, [preset]);
 
   const updateChoices = (updates: Partial<PlannerChoices>) => {
     setChoices((current) => ({ ...current, ...updates }));
@@ -86,9 +102,10 @@ export const LandscapeStudio: React.FC<LandscapeStudioProps> = ({
     .filter((feature) => choices.features.includes(feature.id))
     .map((feature) => feature.label);
 
-  const handleRequestQuote = () => {
-    const brief = [
+  const buildBrief = () =>
+    [
       'I would like to discuss a landscaping project.',
+      ...(preset ? [`Service interest: ${preset.label}`] : []),
       `Space: ${selectedSpace.title}`,
       `Approximate area: ${choices.area.toLocaleString('en-IN')} sq. ft.`,
       `Preferred style: ${selectedStyle.title}`,
@@ -97,12 +114,25 @@ export const LandscapeStudio: React.FC<LandscapeStudioProps> = ({
       `Budget range: ${choices.budget}`,
       `Priorities: ${selectedFeatures.length ? selectedFeatures.join(', ') : 'Open to recommendations'}`,
     ].join('\n');
-    onRequestQuote(brief);
+
+  const handleRequestQuote = () => {
+    onRequestQuote(buildBrief());
+  };
+
+  const handleCopyBrief = async () => {
+    try {
+      await navigator.clipboard.writeText(buildBrief());
+      setCopiedBrief(true);
+      window.setTimeout(() => setCopiedBrief(false), 2000);
+    } catch {
+      // Clipboard may be restricted in sandboxed contexts
+    }
   };
 
   const resetPlanner = () => {
     setStep(1);
     setChoices(initialChoices);
+    onClearPreset?.();
   };
 
   return (
@@ -164,7 +194,22 @@ export const LandscapeStudio: React.FC<LandscapeStudioProps> = ({
           <div className="p-5 sm:p-8 lg:p-10">
             <div className="mb-8">
               <div className="mb-3 flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[var(--site-muted)]">
-                <span>Build your brief</span>
+                <div className="flex items-center gap-1.5">
+                  {[1, 2, 3].map((stepNumber) => (
+                    <button
+                      key={stepNumber}
+                      type="button"
+                      onClick={() => setStep(stepNumber)}
+                      className={`rounded-full px-2.5 py-1 text-[10px] font-bold transition ${
+                        step === stepNumber
+                          ? 'bg-[var(--site-green)] text-white'
+                          : 'bg-[var(--site-cream)] text-[var(--site-muted)] hover:text-[var(--site-green)]'
+                      }`}
+                    >
+                      Step {stepNumber}
+                    </button>
+                  ))}
+                </div>
                 <span>Step {step} of 3</span>
               </div>
               <div className="flex gap-2" aria-label={`Step ${step} of 3`}>
@@ -457,13 +502,32 @@ export const LandscapeStudio: React.FC<LandscapeStudioProps> = ({
               </p>
             </div>
 
-            <button
-              type="button"
-              onClick={resetPlanner}
-              className="studio-quote-reset relative mt-4 self-start text-xs font-semibold underline underline-offset-4 transition"
-            >
-              Start a new brief
-            </button>
+            <div className="relative mt-4 flex flex-wrap items-center justify-between gap-3">
+              <button
+                type="button"
+                onClick={resetPlanner}
+                className="studio-quote-reset text-xs font-semibold underline underline-offset-4 transition"
+              >
+                Start a new brief
+              </button>
+              <button
+                type="button"
+                onClick={() => void handleCopyBrief()}
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/25 px-3 py-1.5 text-[11px] font-semibold text-[var(--site-cream)] transition hover:border-white/60 hover:bg-white/10"
+              >
+                {copiedBrief ? (
+                  <>
+                    <Check className="h-3.5 w-3.5 text-[#a7f3d0]" aria-hidden="true" />
+                    Brief copied
+                  </>
+                ) : (
+                  <>
+                    <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                    Copy brief
+                  </>
+                )}
+              </button>
+            </div>
           </aside>
         </div>
 

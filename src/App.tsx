@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { MinimalNavbar } from './components/MinimalNavbar';
 import { MinimalHero } from './components/MinimalHero';
 import { CompanyIntro } from './components/CompanyIntro';
-import { ServicesSection } from './components/ServicesSection';
+import { ServicesSection, ServicePlannerPreset } from './components/ServicesSection';
 import { PhilosophySection } from './components/PhilosophySection';
 import { InteractiveShowcase } from './components/InteractiveShowcase';
 import { InteractiveBeforeAfter } from './components/InteractiveBeforeAfter';
@@ -23,6 +23,9 @@ export default function App() {
     useState<LandscapePhoto | null>(null);
   const [studioReferencePhoto, setStudioReferencePhoto] =
     useState<LandscapePhoto | null>(null);
+  const [studioPreset, setStudioPreset] =
+    useState<ServicePlannerPreset | null>(null);
+  const [focusedServiceIndex, setFocusedServiceIndex] = useState<string | null>(null);
 
   const [contactInitialNotes, setContactInitialNotes] = useState('');
 
@@ -67,6 +70,16 @@ export default function App() {
     scrollTo('studio');
   };
 
+  const handlePlanService = (preset: ServicePlannerPreset) => {
+    setStudioPreset(preset);
+    scrollTo('studio');
+  };
+
+  const handleOpenAgricultureLand = () => {
+    setFocusedServiceIndex('07');
+    scrollTo('services');
+  };
+
   if (window.location.pathname.replace(/\/+$/, '') === '/partnership') {
     return <PartnershipPage />;
   }
@@ -89,11 +102,15 @@ export default function App() {
         <MinimalHero
           onExploreProjects={() => scrollTo('showcase')}
           onOpenStudio={() => scrollTo('studio')}
+          onOpenAgricultureLand={handleOpenAgricultureLand}
           onContact={() => scrollTo('inquire')}
         />
 
         <CompanyIntro />
-        <ServicesSection />
+        <ServicesSection
+          onPlanService={handlePlanService}
+          focusedServiceIndex={focusedServiceIndex}
+        />
         <PhilosophySection />
 
         <InteractiveShowcase
@@ -111,6 +128,8 @@ export default function App() {
           onRequestQuote={handleRequestQuote}
           inspirationPhoto={studioReferencePhoto}
           onClearInspiration={() => setStudioReferencePhoto(null)}
+          preset={studioPreset}
+          onClearPreset={() => setStudioPreset(null)}
         />
 
         <MinimalContact initialNotes={contactInitialNotes} />

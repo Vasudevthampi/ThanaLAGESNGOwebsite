@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
-import { Maximize2, ZoomIn, ZoomOut, ChevronLeft, ChevronRight, X, MessageCircle, Sparkles } from 'lucide-react';
+import { Maximize2, ZoomIn, ZoomOut, RotateCcw, ChevronLeft, ChevronRight, X, MessageCircle, Sparkles } from 'lucide-react';
 import { THANAL_PHOTOS, LandscapePhoto } from '../data/photos';
 
 interface InteractiveShowcaseProps {
@@ -184,14 +184,19 @@ export const InteractiveShowcase: React.FC<InteractiveShowcaseProps> = ({
                   <p>{photo.description}</p>
                   <div className="project-tile-actions">
                     <button type="button" onClick={() => handleOpenPhoto(photo)}>
-                    View photo <Maximize2 className="h-3.5 w-3.5" />
+                      View photo <Maximize2 className="h-3.5 w-3.5" />
                     </button>
+                    {onSelectForStudio && (
+                      <button type="button" onClick={() => onSelectForStudio(photo)}>
+                        Plan similar <Sparkles className="h-3.5 w-3.5" />
+                      </button>
+                    )}
                     <a
-                    href={`https://wa.me/919446394165?text=${encodeURIComponent(`Hello, I found the AGES and Thanal Consortium website and would like to ask about a garden like "${photo.title}".`)}`}
+                      href={`https://wa.me/919446394165?text=${encodeURIComponent(`Hello, I found the Thanal and AGES Consortium website and would like to ask about a garden like "${photo.title}".`)}`}
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                    Ask about this <MessageCircle className="h-3.5 w-3.5" />
+                      Ask about this <MessageCircle className="h-3.5 w-3.5" />
                     </a>
                   </div>
                 </div>
@@ -238,6 +243,7 @@ export const InteractiveShowcase: React.FC<InteractiveShowcaseProps> = ({
                   <ZoomIn className="w-4 h-4" />
                 </button>
                 <button
+                  type="button"
                   onClick={() => setZoomLevel((z) => Math.max(z - 0.25, 1))}
                   className="p-1.5 text-stone-400 hover:text-white rounded hover:bg-stone-800"
                   title="Zoom Out"
@@ -245,7 +251,19 @@ export const InteractiveShowcase: React.FC<InteractiveShowcaseProps> = ({
                 >
                   <ZoomOut className="w-4 h-4" />
                 </button>
+                {zoomLevel > 1 && (
+                  <button
+                    type="button"
+                    onClick={() => setZoomLevel(1)}
+                    className="p-1.5 text-stone-400 hover:text-white rounded hover:bg-stone-800"
+                    title="Reset Zoom"
+                    aria-label="Reset zoom"
+                  >
+                    <RotateCcw className="w-4 h-4" />
+                  </button>
+                )}
                 <button
+                  type="button"
                   onClick={handleClose}
                   className="p-1.5 text-stone-400 hover:text-white rounded hover:bg-stone-800 ml-2"
                   title="Close (Esc)"
@@ -315,7 +333,7 @@ export const InteractiveShowcase: React.FC<InteractiveShowcaseProps> = ({
                 )}
 
                 <a
-                  href={`https://wa.me/919446394165?text=${encodeURIComponent(`Hello, I found the AGES and Thanal Consortium website and would like to discuss a garden like "${activeModalPhoto.title}".`)}`}
+                  href={`https://wa.me/919446394165?text=${encodeURIComponent(`Hello, I found the Thanal and AGES Consortium website and would like to discuss a garden like "${activeModalPhoto.title}".`)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-4 py-2 text-xs font-semibold text-emerald-950 bg-emerald-400 hover:bg-emerald-300 rounded-lg flex items-center gap-1.5 transition-colors"
